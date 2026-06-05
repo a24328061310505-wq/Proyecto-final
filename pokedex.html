@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokedex - Emiliano</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="pokecdex.css">
+    <style>
+    /* Integrate navbar styles with pokedex page */
+    .navbar {
+      position: relative;
+      z-index: 1030;
+      background: rgba(10,10,15,0.95);
+      border-bottom: 2px solid #ffcb05;
+      backdrop-filter: blur(12px);
+      padding: 12px 0;
+    }
+    .navbar-brand {
+      font-family: 'Orbitron', sans-serif;
+      color: #ffcb05 !important;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+    }
+    .navbar a { color: #e2e8f0 !important; font-weight: 600; text-decoration: none; }
+    .navbar a:hover { color: #ffcb05 !important; }
+    .dropdown-menu {
+      z-index: 1050 !important;
+      background: #12121a;
+      border: 1px solid rgba(255,203,5,0.3);
+    }
+    .dropdown-item { color: #e2e8f0 !important; }
+    .dropdown-item:hover {
+      background: rgba(255,203,5,0.15) !important;
+      color: #ffcb05 !important;
+    }
+    .container-content {
+      width: 700px;
+      margin: 40px auto;
+      background: #2b2d31;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+    }
+    .poke-img-display {
+      max-width: 200px;
+      margin: 20px auto;
+      display: block;
+    }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">🔮 POKEDEX</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+            <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <!-- UNIDAD 1 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 1</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales03.html">Bandas de Rock</a></li>
+            <li><a class="dropdown-item" href="formulario_bandas.html">Agregar Banda</a></li>
+            <li><a class="dropdown-item" href="meter_datos.html">Meter Datos</a></li>
+            <li><a class="dropdown-item" href="meterdatos01.html">Insertar Datos Spiderman</a></li>
+            <li><a class="dropdown-item" href="meterdatos02.html">Insertar Datos Superman</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 2 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 2</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales01.html">Superheroes</a></li>
+            <li><a class="dropdown-item" href="relacionales02.html">Cine</a></li>
+            <li><a class="dropdown-item" href="form.html">Anime</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="capturador.html">Agregar Personaje</a></li>
+            <li><a class="dropdown-item" href="formulario_cine.html">Agregar Pelicula</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 3 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 3</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="pokedex.html">Pokedex</a></li>
+            <li><a class="dropdown-item" href="peliculas.html">Peliculas</a></li>
+            <li><a class="dropdown-item" href="dinosaurios.html">Dinosaurios</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-content">
+    <h1>MAESTRO POKEMON: Emiliano</h1>
+    
+    <div class="mb-4">
+      <input type="text" placeholder="Ej: Eevee, Pikachu..." id="pokeNameInput">
+      <button onclick="fetchPokemon()">Buscar Pokémon</button>
+    </div>
+
+    <img src="pokemon.gif" alt="Pokemon" id="pokeImg" class="poke-img-display" onerror="this.src=''">
+
+    <div class="info text-start my-4">
+      <div id="pokeName" class="mb-2"></div>
+      <div id="pokeid" class="mb-2"></div>
+      <div id="pokeorder" class="mb-2"></div>
+      <div id="pokeHe" class="mb-2"></div>
+      <div id="pokeWe" class="mb-2"></div>
+      <div id="pokeType" class="mb-2"></div>
+      <div id="pokeitem" class="mb-2"></div>
+      <div id="pokemove1" class="mb-2"></div>
+      <div id="pokemove2" class="mb-2"></div>
+      <div id="pokemove3" class="mb-2"></div>
+      <div id="pokemove4" class="mb-2"></div>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="miCanvas"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="pokedex.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Película - Emiliano</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { background: linear-gradient(135deg, #0a0a00, #1a1500, #0a0a00); color: #e2e8f0; font-family: 'Rajdhani', sans-serif; min-height: 100vh; }
+h1 { font-family: 'Cinzel', serif; color: #facc15; text-align: center; font-size: 2.5rem; text-shadow: 0 0 20px rgba(250,204,21,0.5); margin: 30px 0 10px; }
+.navbar {
+    position: relative;
+    z-index: 1030;
+    background: rgba(10,10,0,0.95) !important;
+    border-bottom: 2px solid #facc15;
+    backdrop-filter: blur(10px);
+}
+.navbar-brand { color: #facc15 !important; font-family: 'Cinzel', serif; }
+.navbar a { color: #e2e8f0 !important; font-weight: 600; transition: 0.3s; }
+.navbar a:hover { color: #facc15 !important; }
+.dropdown-menu {
+    z-index: 1050 !important;
+    background: #0a0a00;
+    border: 1px solid #facc15;
+}
+.dropdown-item { color: #e2e8f0 !important; }
+.dropdown-item:hover { background: rgba(250,204,21,0.15) !important; color: #facc15 !important; }
+.form-card { background: rgba(10,10,0,0.9); border: 1px solid rgba(250,204,21,0.3); border-radius: 16px; box-shadow: 0 0 30px rgba(250,204,21,0.15); padding: 35px 40px; max-width: 700px; margin: 40px auto 60px; }
+.section-title { font-family: 'Cinzel', serif; color: #fde047; font-size: 1rem; border-bottom: 1px solid rgba(250,204,21,0.3); padding-bottom: 8px; margin: 25px 0 15px; }
+label { font-weight: 600; color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; display: block; }
+input[type="text"], input[type="number"] { width: 100%; padding: 11px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(250,204,21,0.3); border-radius: 8px; color: #e2e8f0; font-family: 'Rajdhani', sans-serif; font-size: 1rem; transition: 0.3s; margin-bottom: 16px; }
+input:focus { outline: none; border-color: #facc15; box-shadow: 0 0 8px rgba(250,204,21,0.35); background: rgba(250,204,21,0.06); }
+.btn-guardar { background: linear-gradient(90deg, #a16207, #facc15); color: #000; font-weight: 700; font-size: 1.1rem; border: none; border-radius: 10px; padding: 12px 35px; cursor: pointer; transition: 0.3s; width: 100%; margin-top: 10px; font-family: 'Cinzel', serif; letter-spacing: 1px; }
+.btn-guardar:hover { transform: scale(1.02); box-shadow: 0 0 15px rgba(250,204,21,0.5); }
+.alerta { border-radius: 10px; padding: 14px 20px; margin: 20px auto; max-width: 700px; font-weight: 600; }
+.alerta-ok { background: rgba(250,204,21,0.1); border: 1px solid #facc15; color: #fde047; }
+.alerta-err { background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #fca5a5; }
+.hint { font-size: 0.78rem; color: #64748b; margin-top: -12px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+
+<h1>🎬 Agregar Película</h1>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Inicio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+                    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <!-- UNIDAD 1 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 1</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales03.html">Bandas de Rock</a></li>
+            <li><a class="dropdown-item" href="formulario_bandas.html">Agregar Banda</a></li>
+            <li><a class="dropdown-item" href="meter_datos.html">Meter Datos</a></li>
+            <li><a class="dropdown-item" href="meterdatos01.html">Insertar Datos Spiderman</a></li>
+            <li><a class="dropdown-item" href="meterdatos02.html">Insertar Datos Superman</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 2 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 2</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales01.html">Superheroes</a></li>
+            <li><a class="dropdown-item" href="relacionales02.html">Cine</a></li>
+            <li><a class="dropdown-item" href="form.html">Anime</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="capturador.html">Agregar Personaje</a></li>
+            <li><a class="dropdown-item" href="formulario_cine.html">Agregar Pelicula</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 3 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 3</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="pokedex.html">Pokedex</a></li>
+            <li><a class="dropdown-item" href="peliculas.html">Peliculas</a></li>
+            <li><a class="dropdown-item" href="dinosaurios.html">Dinosaurios</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div id="alert-container"></div>
+
+<div class="form-card">
+  <form id="cineForm">
+
+    <div class="section-title">🎬 Datos de la Película</div>
+    <label>Título</label>
+    <input type="text" id="titulo" placeholder="Ej: El Padrino" required>
+    <label>Año de lanzamiento</label>
+    <input type="number" id="anio" min="1888" max="2099" placeholder="Ej: 1972">
+
+    <div class="section-title">🎥 Director</div>
+    <label>Nombre del director</label>
+    <input type="text" id="director" placeholder="Ej: Francis Ford Coppola">
+
+    <div class="section-title">🌟 Actores y Personajes</div>
+    <p class="hint">Formato: <em>Actor (Personaje), Actor (Personaje)</em></p>
+    <label>Actores</label>
+    <input type="text" id="actores" placeholder="Ej: Marlon Brando (Don Corleone), Al Pacino (Michael)">
+
+    <button type="submit" class="btn-guardar">💾 Guardar Película</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('cineForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    let dbStr = localStorage.getItem('cine_db');
+    let db = dbStr ? JSON.parse(dbStr) : { peliculas: [], directores: [], actores: [], peliculaactor: [] };
+
+    let titulo = document.getElementById('titulo').value.trim();
+    let anio = document.getElementById('anio').value ? parseInt(document.getElementById('anio').value) : null;
+    let directorNom = document.getElementById('director').value.trim();
+    let actoresRaw = document.getElementById('actores').value.trim();
+
+    if (!titulo) return;
+
+    // 1) Director
+    let directorId = null;
+    if (directorNom) {
+      let existingDirector = db.directores.find(d => d.nombre.toLowerCase() === directorNom.toLowerCase());
+      if (existingDirector) {
+        directorId = existingDirector.id;
+      } else {
+        directorId = (db.directores.reduce((max, d) => d.id > max ? d.id : max, 0) || 0) + 1;
+        db.directores.push({ id: directorId, nombre: directorNom });
+      }
+    }
+
+    // 2) Película
+    let peliculaId = (db.peliculas.reduce((max, p) => p.id > max ? p.id : max, 0) || 0) + 1;
+    db.peliculas.push({
+      id: peliculaId,
+      titulo: titulo,
+      anio: anio,
+      directorId: directorId
+    });
+
+    // 3) Actores
+    if (actoresRaw) {
+      let items = actoresRaw.split(',').map(i => i.trim()).filter(Boolean);
+      items.forEach(item => {
+        let actorNom = item;
+        let personaje = '';
+        let match = item.match(/^(.+?)\s*\((.+?)\)\s*$/);
+        if (match) {
+          actorNom = match[1].trim();
+          personaje = match[2].trim();
+        }
+
+        let existingActor = db.actores.find(a => a.nombre.toLowerCase() === actorNom.toLowerCase());
+        let actorId;
+        if (existingActor) {
+          actorId = existingActor.id;
+        } else {
+          actorId = (db.actores.reduce((max, a) => a.id > max ? a.id : max, 0) || 0) + 1;
+          db.actores.push({ id: actorId, nombre: actorNom });
+        }
+
+        db.peliculaactor.push({
+          peliculaId: peliculaId,
+          actorId: actorId,
+          personaje: personaje
+        });
+      });
+    }
+
+    localStorage.setItem('cine_db', JSON.stringify(db));
+    document.getElementById('alert-container').innerHTML = `<div class="alerta alerta-ok">✅ Película "${titulo}" agregada correctamente.</div>`;
+    this.reset();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Primera página</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+
+    <!-- Bootstrap 3 -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="juegosestilos.css">
+</head>
+
+<body>
+    <nav class="bat-nav">
+        <a href="index.html" class="bat-nav-brand">INICIO</a>
+        <ul class="bat-nav-menu">
+            <li class="bat-nav-item">
+                <a href="#" class="bat-nav-link">UNIDAD 1 &#9662;</a>
+                <div class="bat-nav-dropdown">
+                    <a href="relacionales03.html">Bandas de Rock</a>
+                    <a href="formulario_bandas.html">Agregar Banda</a>
+                    <a href="meter_datos.html">Insertar Datos</a>
+                    <a href="meterdatos01.html">Insertar Datos 1</a>
+                    <a href="meterdatos02.html">Insertar Datos 2</a>
+                </div>
+            </li>
+            <li class="bat-nav-item">
+                <a href="#" class="bat-nav-link">UNIDAD 2 &#9662;</a>
+                <div class="bat-nav-dropdown">
+                    <a href="relacionales01.html">Superhéroes</a>
+                    <a href="relacionales02.html">Cine</a>
+                    <a href="form.html">Anime</a>
+                    <a href="capturador.html">Agregar Personaje</a>
+                    <a href="formulario_cine.html">Agregar Película</a>
+                </div>
+            </li>
+            <li class="bat-nav-item">
+                <a href="#" class="bat-nav-link">UNIDAD 3 &#9662;</a>
+                <div class="bat-nav-dropdown">
+                    <a href="peliculas.html">Películas</a>
+                    <a href="dinosaurios.html">Dinosaurios</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="container" style="margin-top: 80px;">
+        <div class="jumbotron">
+            <h1>Bienvenidos</h1>
+            <p class="lead">
+                Esta es mi pagina principal.
+            </p>
+            <hr>
+            <p>
+                Lo que vimos en clase.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $('.bat-nav-link').on('click', function(e) {
+                var $dropdown = $(this).siblings('.bat-nav-dropdown');
+                if ($dropdown.length) {
+                    e.preventDefault();
+                    $('.bat-nav-dropdown').not($dropdown).slideUp(300).removeClass('active');
+                    $('.bat-nav-item').not($(this).parent()).removeClass('active');
+                    
+                    $dropdown.slideToggle(300).toggleClass('active');
+                    $(this).parent().toggleClass('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

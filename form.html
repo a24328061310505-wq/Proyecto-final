@@ -1,0 +1,583 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime - Emiliano</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --pink:   #f472b6;
+      --purple: #a855f7;
+      --dark:   #0d0d1a;
+      --card:   #161628;
+      --text:   #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--dark);
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: relative;
+      z-index: 1030;
+      background: rgba(13,13,26,0.97);
+      border-bottom: 2px solid var(--pink);
+      backdrop-filter: blur(12px);
+      padding: 10px 0;
+    }
+    .navbar-brand {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--pink) !important;
+      font-size: 1.1rem;
+    }
+    .navbar a { color: #e2e8f0 !important; font-weight: 600; }
+    .navbar a:hover { color: var(--pink) !important; }
+    .dropdown-menu {
+      z-index: 1050 !important;
+      background: #1a1a2e;
+      border: 1px solid rgba(244,114,182,0.35);
+    }
+    .dropdown-item { color: #e2e8f0 !important; }
+    .dropdown-item:hover {
+      background: rgba(244,114,182,0.15) !important;
+      color: var(--pink) !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0d0d1a 0%, #1a0d2e 50%, #0d0d1a 100%);
+      padding: 55px 20px 35px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '🌸';
+      position: absolute; font-size: 280px; opacity: 0.04;
+      top: -40px; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.8rem;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      letter-spacing: 3px;
+    }
+    .hero p { color: #94a3b8; font-size: 1.05rem; }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      color: var(--pink);
+      letter-spacing: 3px;
+      margin: 40px 0 20px;
+    }
+    .divider {
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--purple), transparent);
+      margin: 8px auto 30px;
+    }
+
+    /* ── ANIME GRID ── */
+    .anime-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 30px 20px;
+    }
+
+    /* ── ANIME CARD ── */
+    .anime-card {
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(244,114,182,0.15);
+      transition: all 0.35s ease;
+      position: relative;
+    }
+    .anime-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--pink);
+      box-shadow: 0 20px 50px rgba(168,85,247,0.3), 0 0 20px rgba(244,114,182,0.2);
+    }
+
+    .anime-img-wrap {
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      position: relative;
+    }
+    .anime-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .anime-card:hover .anime-img-wrap img {
+      transform: scale(1.07);
+    }
+    .anime-img-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, #1a1a2e, #2d1b4e);
+    }
+
+    /* Genre badge */
+    .genre-badge {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: rgba(168,85,247,0.85);
+      color: white;
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+
+    .anime-body { padding: 16px; }
+    .anime-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      color: var(--pink);
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .anime-studio {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    .anime-synopsis {
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .anime-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px 14px;
+      border-top: 1px solid rgba(244,114,182,0.1);
+    }
+    .anime-year {
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+    .anime-score {
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* ── FORM ── */
+    .form-section {
+      max-width: 650px;
+      margin: 50px auto 60px;
+      padding: 0 20px;
+    }
+    .form-card {
+      background: var(--card);
+      border: 1px solid rgba(244,114,182,0.2);
+      border-radius: 20px;
+      padding: 35px 30px;
+    }
+    .form-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--pink);
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(244,114,182,0.25);
+      border-radius: 10px;
+      color: white;
+      padding: 11px 15px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--pink);
+      background: rgba(244,114,182,0.07);
+      box-shadow: 0 0 15px rgba(244,114,182,0.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-group select option { background: #1a1a2e; }
+
+    .btn-save {
+      width: 100%;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+    }
+    .btn-save:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 25px rgba(168,85,247,0.4);
+    }
+
+    .alert-success-anime {
+      background: rgba(34,197,94,0.15);
+      border: 1px solid rgba(34,197,94,0.4);
+      color: #86efac;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .alert-error-anime {
+      background: rgba(239,68,68,0.15);
+      border: 1px solid rgba(239,68,68,0.4);
+      color: #fca5a5;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    /* Loading spinner */
+    .card-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 3/4;
+      color: #64748b;
+      font-size: 0.8rem;
+      gap: 10px;
+    }
+    .mini-spinner {
+      width: 30px; height: 30px;
+      border: 3px solid rgba(244,114,182,0.2);
+      border-top-color: var(--pink);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #334155;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    @media(max-width:600px){
+      .hero h1 { font-size: 1.8rem; }
+      .anime-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">🏠 Inicio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+                    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <!-- UNIDAD 1 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 1</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales03.html">Bandas de Rock</a></li>
+            <li><a class="dropdown-item" href="formulario_bandas.html">Agregar Banda</a></li>
+            <li><a class="dropdown-item" href="meter_datos.html">Meter Datos</a></li>
+            <li><a class="dropdown-item" href="meterdatos01.html">Insertar Datos Spiderman</a></li>
+            <li><a class="dropdown-item" href="meterdatos02.html">Insertar Datos Superman</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 2 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 2</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales01.html">Superheroes</a></li>
+            <li><a class="dropdown-item" href="relacionales02.html">Cine</a></li>
+            <li><a class="dropdown-item" href="form.html">Anime</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="capturador.html">Agregar Personaje</a></li>
+            <li><a class="dropdown-item" href="formulario_cine.html">Agregar Pelicula</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 3 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 3</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="pokedex.html">Pokedex</a></li>
+            <li><a class="dropdown-item" href="peliculas.html">Peliculas</a></li>
+            <li><a class="dropdown-item" href="dinosaurios.html">Dinosaurios</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>🌸 ANIME</h1>
+  <p>Mis animes favoritos del momento</p>
+</div>
+
+<!-- ANIME GALLERY -->
+<p class="section-title">⭐ Destacados</p>
+<div class="divider"></div>
+
+<div class="anime-grid" id="anime-grid">
+  <!-- Dynamic cards loaded via LocalStorage and Jikan API -->
+</div>
+
+<!-- FORM SECTION -->
+<div class="form-section">
+  <div class="form-card">
+    <h3>➕ REGISTRAR NUEVO ANIME</h3>
+    <div id="alert-container"></div>
+    <form id="animeForm">
+      <div class="form-group">
+        <label>Título</label>
+        <input type="text" id="titulo" placeholder="Ej: Attack on Titan" required>
+      </div>
+      <div class="form-group">
+        <label>Protagonista</label>
+        <input type="text" id="protagonista" placeholder="Ej: Eren Yaeger" required>
+      </div>
+      <div class="form-group">
+        <label>Estudio</label>
+        <input type="text" id="estudio" placeholder="Ej: MAPPA, Kyoto Animation...">
+      </div>
+      <div class="form-group">
+        <label>Sinopsis</label>
+        <textarea id="sinopsis" placeholder="Breve descripción del anime..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Género</label>
+        <select id="genero_id" required>
+          <option value="1">Acción</option>
+          <option value="2">Romance</option>
+          <option value="3">Comedia</option>
+          <option value="4">Drama</option>
+          <option value="5">Ciencia Ficción</option>
+          <option value="6">Música</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-save">💾 GUARDAR ANIME</button>
+    </form>
+  </div>
+</div>
+
+<footer>Emiliano · 4B Vespertino · Unidad 2</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const genreNames = {
+    "1": "Acción",
+    "2": "Romance",
+    "3": "Comedia",
+    "4": "Drama",
+    "5": "Ciencia Ficción",
+    "6": "Música"
+  };
+
+  const ANIMES = [
+    { id: 47917, titulo: 'Bocchi the Rock!',   genero: 'Música · Slice of Life', anio: 2022, score: '★ 9.0' },
+    { id: 5680,  titulo: 'K-ON!',              genero: 'Música · Comedia',        anio: 2009, score: '★ 8.5' },
+    { id: 48895, titulo: 'My Dress-Up Darling',genero: 'Romance · Comedia',       anio: 2022, score: '★ 8.7' },
+    { id: 48926, titulo: "Komi Can't Communicate", genero: 'Comedia · Romance',   anio: 2021, score: '★ 8.2' },
+  ];
+
+  const FALLBACK = ['🎸','🎵','🧵','💬'];
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  async function fetchAnime(id) {
+    try {
+      const res  = await fetch(`https://api.jikan.moe/v4/anime/${id}`);
+      const data = await res.json();
+      return data.data || null;
+    } catch(e) { return null; }
+  }
+
+  function renderLocalAnimes() {
+    const grid = document.getElementById('anime-grid');
+    
+    // Clear any existing cards
+    grid.innerHTML = '';
+
+    // Load local storage animes
+    let dbStr = localStorage.getItem('anime_db');
+    let localAnimes = dbStr ? JSON.parse(dbStr) : [];
+
+    const emoji_fallbacks = ['🌸', '✨', '🔥', '🎮', '⚔️', '🦊', '🔮'];
+    localAnimes.forEach((local, idx) => {
+      const emoji = emoji_fallbacks[idx % emoji_fallbacks.length];
+      const genre = genreNames[local.genero_id] || 'General';
+      const studio = local.estudio || 'Desconocido';
+      const synopsis = local.sinopsis || 'Sin sinopsis disponible.';
+      const protagonista = local.protagonista ? 'Protagonista: ' + local.protagonista : '';
+
+      grid.innerHTML += `
+        <div class="anime-card local-card">
+          <div class="anime-img-placeholder">${emoji}</div>
+          <span class="genre-badge">${genre}</span>
+          <div class="anime-body">
+            <div class="anime-title">${local.titulo}</div>
+            <div class="anime-studio">📺 ${studio}</div>
+            <div class="anime-synopsis">${synopsis}<br><small style="color:var(--pink)">${protagonista}</small></div>
+          </div>
+          <div class="anime-footer">
+            <span class="anime-year">📅 Reciente</span>
+            <span class="anime-score">★ Nuevo</span>
+          </div>
+        </div>
+      `;
+    });
+
+    // Add API placeholders
+    grid.innerHTML += `
+      <div id="api-loading-placeholder" style="display: contents;">
+        <div class="anime-card"><div class="card-loading"><div class="mini-spinner"></div>Cargando destacados...</div></div>
+        <div class="anime-card"><div class="card-loading"><div class="mini-spinner"></div>Cargando destacados...</div></div>
+        <div class="anime-card"><div class="card-loading"><div class="mini-spinner"></div>Cargando destacados...</div></div>
+        <div class="anime-card"><div class="card-loading"><div class="mini-spinner"></div>Cargando destacados...</div></div>
+      </div>
+    `;
+  }
+
+  async function loadAPIAnimes() {
+    const grid = document.getElementById('anime-grid');
+    const loadingPlaceholder = document.getElementById('api-loading-placeholder');
+    const results = [];
+
+    for (let i = 0; i < ANIMES.length; i++) {
+      const a    = ANIMES[i];
+      const data = await fetchAnime(a.id);
+      await sleep(400); // Evitar rate limit
+
+      const imgSrc  = data?.images?.jpg?.large_image_url || null;
+      const studio  = data?.studios?.[0]?.name || '—';
+      const synopsis= data?.synopsis ? data.synopsis.slice(0, 130) + '...' : 'Un anime increíble que no te puedes perder.';
+
+      const img = imgSrc
+        ? `<div class="anime-img-wrap"><img src="${imgSrc}" alt="${a.titulo}" loading="lazy"></div>`
+        : `<div class="anime-img-placeholder">${FALLBACK[i]}</div>`;
+
+      results.push(`
+        <div class="anime-card api-card-dynamic">
+          ${img}
+          <span class="genre-badge">${a.genero}</span>
+          <div class="anime-body">
+            <div class="anime-title">${a.titulo}</div>
+            <div class="anime-studio">📺 ${studio}</div>
+            <div class="anime-synopsis">${synopsis}</div>
+          </div>
+          <div class="anime-footer">
+            <span class="anime-year">📅 ${a.anio}</span>
+            <span class="anime-score">${a.score}</span>
+          </div>
+        </div>`);
+
+      if (loadingPlaceholder) {
+        loadingPlaceholder.remove();
+      }
+
+      // Remove previously loaded API cards
+      document.querySelectorAll('.api-card-dynamic').forEach(card => card.remove());
+
+      // Append loaded API cards
+      results.forEach(htmlString => {
+        const div = document.createElement('div');
+        div.innerHTML = htmlString.trim();
+        const cardNode = div.firstChild;
+        grid.appendChild(cardNode);
+      });
+    }
+  }
+
+  // Handle Form Submission
+  document.getElementById('animeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    let dbStr = localStorage.getItem('anime_db');
+    let localAnimes = dbStr ? JSON.parse(dbStr) : [];
+
+    const newAnime = {
+      titulo: document.getElementById('titulo').value.trim(),
+      protagonista: document.getElementById('protagonista').value.trim(),
+      estudio: document.getElementById('estudio').value.trim(),
+      sinopsis: document.getElementById('sinopsis').value.trim(),
+      genero_id: document.getElementById('genero_id').value
+    };
+
+    localAnimes.push(newAnime);
+    localStorage.setItem('anime_db', JSON.stringify(localAnimes));
+
+    document.getElementById('alert-container').innerHTML = `<div class="alert-success-anime">✅ ¡Anime guardado correctamente!</div>`;
+    this.reset();
+
+    // Re-render local animes and reload api cards
+    renderLocalAnimes();
+    loadAPIAnimes();
+  });
+
+  // Init
+  renderLocalAnimes();
+  loadAPIAnimes();
+</script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Superhéroes - Emiliano</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+    body{
+        background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
+        color: #e2e8f0;
+        font-family: 'Lora', serif;
+    }
+
+    h1{
+        font-family: 'Orbitron', sans-serif;
+        color: #38bdf8;
+        text-align: center;
+        font-size: 2.8rem;
+        text-shadow: 0 0 15px rgba(56,189,248,0.5);
+        margin: 30px 0 10px;
+    }
+
+    .navbar{
+        position: relative;
+        z-index: 1030;
+        background: rgba(15,23,42,0.9);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .navbar-brand{
+        color: #38bdf8 !important;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .navbar a{
+        color: #e2e8f0 !important;
+        transition: 0.3s;
+    }
+
+    .navbar a:hover{
+        color: #38bdf8 !important;
+    }
+
+    .dropdown-menu{
+        z-index: 1050 !important;
+        background: #0f172a;
+        border: 1px solid rgba(56,189,248,0.4);
+    }
+
+    .dropdown-item{
+        color: #e2e8f0 !important;
+    }
+
+    .dropdown-item:hover{
+        background: rgba(56,189,248,0.15) !important;
+        color: #38bdf8 !important;
+    }
+
+    .nav-tabs{
+        border-bottom: 2px solid rgba(56,189,248,0.3);
+        margin-bottom: 0;
+    }
+
+    .nav-tabs .nav-link{
+        color: #94a3b8;
+        border: none;
+        border-bottom: 3px solid transparent;
+        padding: 12px 24px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.85rem;
+        transition: 0.3s;
+    }
+
+    .nav-tabs .nav-link:hover{
+        color: #38bdf8;
+        background: transparent;
+    }
+
+    .nav-tabs .nav-link.active{
+        color: #38bdf8 !important;
+        border-bottom: 3px solid #38bdf8 !important;
+        background: transparent !important;
+    }
+
+    .tab-contenedor{
+        background: rgba(2,6,23,0.85);
+        border: 1px solid rgba(56,189,248,0.2);
+        border-top: none;
+        border-radius: 0 0 16px 16px;
+        padding: 30px;
+        box-shadow: 0 0 30px rgba(56,189,248,0.1);
+    }
+
+    .wrapper{
+        width: 90%;
+        margin: 30px auto 60px;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead{
+        background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+    }
+
+    th{
+        color: #fff;
+        padding: 13px 12px;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+
+    td{
+        padding: 12px;
+        border-bottom: 1px solid rgba(56,189,248,0.1);
+        vertical-align: middle;
+        font-family: sans-serif;
+        font-size: 0.95rem;
+    }
+
+    tr:nth-child(even) td{
+        background: rgba(56,189,248,0.04);
+    }
+
+    tr:hover td{
+        background: rgba(56,189,248,0.12);
+        transition: 0.3s;
+    }
+
+    .badge-tag{
+        background: rgba(56,189,248,0.15);
+        color: #7dd3fc;
+        border: 1px solid rgba(56,189,248,0.4);
+        border-radius: 20px;
+        padding: 3px 10px;
+        font-size: 0.78rem;
+    }
+
+    .msg-error{
+        color: #f87171;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .msg-vacio{
+        color: #64748b;
+        text-align: center;
+        padding: 20px;
+    }
+
+    </style>
+</head>
+
+<body>
+
+<h1>🦸 Superhéroes</h1>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+
+    <a class="navbar-brand" href="index.html">🏠 Inicio</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+                    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <!-- UNIDAD 1 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 1</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales03.html">Bandas de Rock</a></li>
+            <li><a class="dropdown-item" href="formulario_bandas.html">Agregar Banda</a></li>
+            <li><a class="dropdown-item" href="meter_datos.html">Meter Datos</a></li>
+            <li><a class="dropdown-item" href="meterdatos01.html">Insertar Datos Spiderman</a></li>
+            <li><a class="dropdown-item" href="meterdatos02.html">Insertar Datos Superman</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 2 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 2</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales01.html">Superheroes</a></li>
+            <li><a class="dropdown-item" href="relacionales02.html">Cine</a></li>
+            <li><a class="dropdown-item" href="form.html">Anime</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="capturador.html">Agregar Personaje</a></li>
+            <li><a class="dropdown-item" href="formulario_cine.html">Agregar Pelicula</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 3 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 3</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="pokedex.html">Pokedex</a></li>
+            <li><a class="dropdown-item" href="peliculas.html">Peliculas</a></li>
+            <li><a class="dropdown-item" href="dinosaurios.html">Dinosaurios</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+<ul class="nav nav-tabs" id="heroTabs">
+
+    <li class="nav-item">
+        <a class="nav-link active" data-bs-toggle="tab" href="#tab-personajes">
+            🦸 Personajes
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="tab" href="#tab-comics">
+            📚 Cómics
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="tab" href="#tab-poderes">
+            ⚡ Superpoderes
+        </a>
+    </li>
+
+</ul>
+
+<div class="tab-content tab-contenedor">
+
+<!-- PERSONAJES -->
+<div class="tab-pane fade show active" id="tab-personajes">
+<table>
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Alias</th>
+</tr>
+</thead>
+<tbody id="tbody-personajes">
+<!-- Dinámico -->
+</tbody>
+</table>
+</div>
+
+<!-- COMICS -->
+<div class="tab-pane fade" id="tab-comics">
+<table>
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Título</th>
+</tr>
+</thead>
+<tbody id="tbody-comics">
+<!-- Dinámico -->
+</tbody>
+</table>
+</div>
+
+<!-- SUPERPODERES -->
+<div class="tab-pane fade" id="tab-poderes">
+<table>
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Nombre</th>
+</tr>
+</thead>
+<tbody id="tbody-poderes">
+<!-- Dinámico -->
+</tbody>
+</table>
+</div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  async function loadData() {
+    let db = localStorage.getItem('datos_db');
+    if (!db) {
+      const res = await fetch('datos.json');
+      const data = await res.json();
+      localStorage.setItem('datos_db', JSON.stringify(data));
+      db = JSON.stringify(data);
+    }
+    const data = JSON.parse(db);
+
+    // Render Personajes
+    const tbodyPersonajes = document.getElementById('tbody-personajes');
+    const sortedPersonajes = (data.personajes || []).sort((a,b) => a.nombre.localeCompare(b.nombre));
+    if (sortedPersonajes.length > 0) {
+      tbodyPersonajes.innerHTML = sortedPersonajes.map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td><strong>${p.nombre}</strong></td>
+          <td><span class="badge-tag">${p.alias}</span></td>
+        </tr>
+      `).join('');
+    } else {
+      tbodyPersonajes.innerHTML = `<tr><td colspan="3" class="msg-vacio">No hay personajes registrados</td></tr>`;
+    }
+
+    // Render Comics
+    const tbodyComics = document.getElementById('tbody-comics');
+    const sortedComics = (data.comics || []).sort((a,b) => a.titulo.localeCompare(b.titulo));
+    if (sortedComics.length > 0) {
+      tbodyComics.innerHTML = sortedComics.map(c => `
+        <tr>
+          <td>${c.id}</td>
+          <td><strong>${c.titulo}</strong></td>
+        </tr>
+      `).join('');
+    } else {
+      tbodyComics.innerHTML = `<tr><td colspan="2" class="msg-vacio">No hay cómics registrados</td></tr>`;
+    }
+
+    // Render Poderes
+    const tbodyPoderes = document.getElementById('tbody-poderes');
+    const sortedPoderes = (data.superpoderes || []).sort((a,b) => a.nombre.localeCompare(b.nombre));
+    if (sortedPoderes.length > 0) {
+      tbodyPoderes.innerHTML = sortedPoderes.map(sp => `
+        <tr>
+          <td>${sp.id}</td>
+          <td><strong>${sp.nombre}</strong></td>
+        </tr>
+      `).join('');
+    } else {
+      tbodyPoderes.innerHTML = `<tr><td colspan="2" class="msg-vacio">No hay superpoderes registrados</td></tr>`;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', loadData);
+</script>
+</body>
+</html>

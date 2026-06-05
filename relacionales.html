@@ -1,0 +1,385 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Heavy Metal DB - Emiliano</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sistema de base de datos relacional de bandas de heavy metal y géneros relacionados.">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg, #0a0a0a, #1a0000, #0a0a0a);
+    color: #e2e8f0;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    min-height: 100vh;
+}
+h1 {
+    font-family: 'Metal Mania', cursive;
+    color: #ef4444;
+    text-align: center;
+    font-size: 3rem;
+    text-shadow: 0 0 20px rgba(239,68,68,0.6), 0 0 40px rgba(239,68,68,0.3);
+    margin: 30px 0 10px;
+    letter-spacing: 3px;
+}
+h2 {
+    font-family: 'Metal Mania', cursive;
+    text-align: center;
+    color: #fbbf24;
+    margin: 30px 0 20px;
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px rgba(251,191,36,0.4);
+}
+.navbar {
+    background: rgba(10, 0, 0, 0.95) !important;
+    border-bottom: 2px solid #ef4444;
+    backdrop-filter: blur(10px);
+}
+.navbar-brand {
+    color: #ef4444 !important;
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.3rem;
+}
+.navbar a {
+    color: #e2e8f0 !important;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.navbar a:hover {
+    color: #ef4444 !important;
+}
+.dropdown-menu {
+    background: #1a0000;
+    border: 1px solid #ef4444;
+}
+.dropdown-item {
+    color: #e2e8f0 !important;
+}
+.dropdown-item:hover {
+    background: rgba(239,68,68,0.2) !important;
+    color: #ef4444 !important;
+}
+.contenedor-tabla {
+    width: 90%;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(10, 0, 0, 0.85);
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(239,68,68,0.25), 0 0 60px rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.3);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th {
+    background: linear-gradient(90deg, #7f1d1d, #ef4444);
+    color: #fff;
+    padding: 14px 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(239,68,68,0.15);
+    vertical-align: middle;
+}
+tr:nth-child(even) td {
+    background: rgba(239,68,68,0.05);
+}
+tr:hover td {
+    background: rgba(239,68,68,0.15);
+    transition: 0.3s;
+}
+.badge-genero {
+    background: rgba(239,68,68,0.25);
+    color: #fca5a5;
+    border: 1px solid rgba(239,68,68,0.5);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+.msg-error {
+    color: #f87171;
+    text-align: center;
+    padding: 20px;
+}
+.msg-vacio {
+    color: #94a3b8;
+    text-align: center;
+    padding: 20px;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #475569;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(239,68,68,0.2);
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎸 Heavy Metal DB</h1>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Inicio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+                    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <!-- UNIDAD 1 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 1</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales03.html">Bandas de Rock</a></li>
+            <li><a class="dropdown-item" href="formulario_bandas.html">Agregar Banda</a></li>
+            <li><a class="dropdown-item" href="meter_datos.html">Meter Datos</a></li>
+            <li><a class="dropdown-item" href="meterdatos01.html">Insertar Datos Spiderman</a></li>
+            <li><a class="dropdown-item" href="meterdatos02.html">Insertar Datos Superman</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 2 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 2</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales01.html">Superheroes</a></li>
+            <li><a class="dropdown-item" href="relacionales02.html">Cine</a></li>
+            <li><a class="dropdown-item" href="form.html">Anime</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="capturador.html">Agregar Personaje</a></li>
+            <li><a class="dropdown-item" href="formulario_cine.html">Agregar Pelicula</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 3 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 3</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="pokedex.html">Pokedex</a></li>
+            <li><a class="dropdown-item" href="peliculas.html">Peliculas</a></li>
+            <li><a class="dropdown-item" href="dinosaurios.html">Dinosaurios</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<h2>🎵 Bandas y sus Álbumes</h2>
+<div class="contenedor-tabla">
+<table>
+    <thead>
+        <tr>
+            <th>ID Banda</th>
+            <th>Banda</th>
+            <th>País</th>
+            <th>Año Formación</th>
+            <th>Género</th>
+            <th>Álbum</th>
+            <th>Año Álbum</th>
+        </tr>
+    </thead>
+    <tbody id="albumes-body"></tbody>
+</table>
+</div>
+
+<hr class="section-divider">
+
+<h2>🥁 Bandas e Integrantes</h2>
+<div class="contenedor-tabla">
+<table>
+    <thead>
+        <tr>
+            <th>Banda</th>
+            <th>Integrante</th>
+            <th>Instrumento</th>
+            <th>Fecha Nacimiento</th>
+            <th>Fecha Ingreso</th>
+            <th>Fecha Salida</th>
+        </tr>
+    </thead>
+    <tbody id="integrantes-body"></tbody>
+</table>
+</div>
+
+<hr class="section-divider">
+
+<h2>🎧 Álbumes y Canciones</h2>
+<div class="contenedor-tabla">
+<table>
+    <thead>
+        <tr>
+            <th>Banda</th>
+            <th>Álbum</th>
+            <th>Año</th>
+            <th>Canción</th>
+            <th>Duración</th>
+        </tr>
+    </thead>
+    <tbody id="canciones-body"></tbody>
+</table>
+</div>
+
+<footer>
+    &copy; <span id="current-year"></span> Emiliano &mdash; Base de Datos Relacionales &mdash; Heavy Metal DB
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+
+  const defaultBandasDb = {
+    bandas: [
+      { id: 1, nombre: "Iron Maiden", pais_origen: "Reino Unido", anio_formacion: 1975, genero: "Heavy Metal" },
+      { id: 2, nombre: "Metallica", pais_origen: "Estados Unidos", anio_formacion: 1981, genero: "Thrash Metal" }
+    ],
+    albumes: [
+      { id: 1, titulo: "The Number of the Beast", anio_lanzamiento: 1982, id_banda: 1 },
+      { id: 2, titulo: "Master of Puppets", anio_lanzamiento: 1986, id_banda: 2 }
+    ],
+    canciones: [
+      { id: 1, titulo: "Run to the Hills", duracion: "00:03:53", id_album: 1 },
+      { id: 2, titulo: "Hallowed Be Thy Name", duracion: "00:07:11", id_album: 1 },
+      { id: 3, titulo: "Battery", duracion: "00:05:12", id_album: 2 },
+      { id: 4, titulo: "Master of Puppets", duracion: "00:08:35", id_album: 2 }
+    ],
+    integrantes: [
+      { id: 1, nombre: "Bruce Dickinson", instrumento: "Voz", fecha_nacimiento: "1958-08-07" },
+      { id: 2, nombre: "James Hetfield", instrumento: "Voz/Guitarra", fecha_nacimiento: "1963-08-03" }
+    ],
+    banda_integrante: [
+      { id_banda: 1, id_integrante: 1, fecha_ingreso: "1981-09-01", fecha_salida: null },
+      { id_banda: 2, id_integrante: 2, fecha_ingreso: "1981-10-28", fecha_salida: null }
+    ]
+  };
+
+  function loadDb() {
+    let dbStr = localStorage.getItem('bandas_db');
+    if (!dbStr) {
+      localStorage.setItem('bandas_db', JSON.stringify(defaultBandasDb));
+      return defaultBandasDb;
+    }
+    return JSON.parse(dbStr);
+  }
+
+  function render() {
+    const db = loadDb();
+
+    // 1) Bandas y Álbumes
+    const albumesBody = document.getElementById('albumes-body');
+    if (db.bandas.length === 0) {
+      albumesBody.innerHTML = `<tr><td colspan='7' class='msg-vacio'>No hay datos disponibles.</td></tr>`;
+    } else {
+      let rows = [];
+      db.bandas.forEach(b => {
+        let bandAlbums = db.albumes.filter(a => a.id_banda === b.id);
+        if (bandAlbums.length === 0) {
+          rows.push(`
+            <tr>
+              <td>${b.id}</td>
+              <td><strong>${b.nombre}</strong></td>
+              <td>${b.pais_origen || '—'}</td>
+              <td>${b.anio_formacion || '—'}</td>
+              <td><span class='badge-genero'>${b.genero || '—'}</span></td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          `);
+        } else {
+          bandAlbums.forEach(a => {
+            rows.push(`
+              <tr>
+                <td>${b.id}</td>
+                <td><strong>${b.nombre}</strong></td>
+                <td>${b.pais_origen || '—'}</td>
+                <td>${b.anio_formacion || '—'}</td>
+                <td><span class='badge-genero'>${b.genero || '—'}</span></td>
+                <td>${a.titulo}</td>
+                <td>${a.anio_lanzamiento || '—'}</td>
+              </tr>
+            `);
+          });
+        }
+      });
+      albumesBody.innerHTML = rows.join('');
+    }
+
+    // 2) Integrantes
+    const integrantesBody = document.getElementById('integrantes-body');
+    if (db.banda_integrante.length === 0) {
+      integrantesBody.innerHTML = `<tr><td colspan='6' class='msg-vacio'>No hay integrantes registrados.</td></tr>`;
+    } else {
+      integrantesBody.innerHTML = db.banda_integrante.map(bi => {
+        const b = db.bandas.find(band => band.id === bi.id_banda);
+        const i = db.integrantes.find(integ => integ.id === bi.id_integrante);
+        if (!b || !i) return '';
+        return `
+          <tr>
+            <td><strong>${b.nombre}</strong></td>
+            <td>${i.nombre}</td>
+            <td><span class='badge-genero'>${i.instrumento || '—'}</span></td>
+            <td>${i.fecha_nacimiento || '—'}</td>
+            <td>${bi.fecha_ingreso || '—'}</td>
+            <td>${bi.fecha_salida ? bi.fecha_salida : '<em style="color:#94a3b8">Activo</em>'}</td>
+          </tr>
+        `;
+      }).filter(Boolean).join('');
+    }
+
+    // 3) Canciones
+    const cancionesBody = document.getElementById('canciones-body');
+    let cRows = [];
+    db.bandas.forEach(b => {
+      let bandAlbums = db.albumes.filter(a => a.id_banda === b.id);
+      bandAlbums.forEach(a => {
+        let albumSongs = db.canciones.filter(c => c.id_album === a.id);
+        if (albumSongs.length === 0) {
+          cRows.push(`
+            <tr>
+              <td><strong>${b.nombre}</strong></td>
+              <td>${a.titulo}</td>
+              <td>${a.anio_lanzamiento || '—'}</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          `);
+        } else {
+          albumSongs.forEach(c => {
+            cRows.push(`
+              <tr>
+                <td><strong>${b.nombre}</strong></td>
+                <td>${a.titulo}</td>
+                <td>${a.anio_lanzamiento || '—'}</td>
+                <td>${c.titulo}</td>
+                <td>${c.duracion || '—'}</td>
+              </tr>
+            `);
+          });
+        }
+      });
+    });
+    if (cRows.length === 0) {
+      cancionesBody.innerHTML = `<tr><td colspan='5' class='msg-vacio'>No hay canciones registradas.</td></tr>`;
+    } else {
+      cancionesBody.innerHTML = cRows.join('');
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', render);
+</script>
+</body>
+</html>

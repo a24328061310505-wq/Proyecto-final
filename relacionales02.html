@@ -1,0 +1,275 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cine - Emiliano</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+    body {
+        background: linear-gradient(120deg, #000000, #0f172a);
+        color: #f1f5f9;
+        font-family: 'Rajdhani', sans-serif;
+    }
+    h1 {
+        font-family: 'Cinzel', serif;
+        text-align: center;
+        margin-top: 30px;
+        font-size: 2.8rem;
+        color: #facc15;
+        text-shadow: 0 0 20px rgba(250,204,21,0.4);
+    }
+    .navbar {
+        position: relative;
+        z-index: 1030;
+        background: #020617 !important;
+        border-bottom: 2px solid #facc15;
+    }
+    .navbar-brand { color: #facc15 !important; font-family: 'Cinzel', serif; }
+    .navbar a { color: #f1f5f9 !important; font-weight: bold; }
+    .navbar a:hover { color: #facc15 !important; }
+    .dropdown-menu {
+        z-index: 1050 !important;
+        background: #020617;
+        border: 1px solid #facc15;
+    }
+    .dropdown-item { color: #f1f5f9 !important; }
+    .dropdown-item:hover { background: rgba(250,204,21,0.15) !important; color: #facc15 !important; }
+
+    /* Tabs */
+    .nav-tabs { border-bottom: 2px solid rgba(250,204,21,0.3); }
+    .nav-tabs .nav-link { color: #94a3b8; border: none; border-bottom: 3px solid transparent; padding: 12px 24px; font-family: 'Cinzel', serif; font-size: 0.85rem; transition: 0.3s; }
+    .nav-tabs .nav-link:hover { color: #facc15; background: transparent; }
+    .nav-tabs .nav-link.active { color: #facc15 !important; border-bottom: 3px solid #facc15 !important; background: transparent !important; }
+
+    .tab-contenedor {
+        background: #020617;
+        border: 1px solid rgba(250,204,21,0.2);
+        border-top: none;
+        border-radius: 0 0 16px 16px;
+        padding: 30px;
+        box-shadow: 0 0 20px rgba(250,204,21,0.1);
+    }
+    .wrapper { width: 90%; margin: 30px auto 60px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #facc15; color: #000; padding: 13px 12px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+    td { padding: 12px; border-bottom: 1px solid #334155; font-size: 0.95rem; }
+    tr:nth-child(even) td { background: #0f172a; }
+    tr:hover td { background: #1e293b; transition: 0.3s; }
+    .badge-tag { background: rgba(250,204,21,0.15); color: #fde047; border: 1px solid rgba(250,204,21,0.4); border-radius: 20px; padding: 3px 10px; font-size: 0.78rem; }
+    .msg-error { color: #f87171; text-align: center; padding: 20px; }
+    .msg-vacio { color: #64748b; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>🎬 Sistema de Cine</h1>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">🏠 Inicio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+                    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <!-- UNIDAD 1 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 1</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales03.html">Bandas de Rock</a></li>
+            <li><a class="dropdown-item" href="formulario_bandas.html">Agregar Banda</a></li>
+            <li><a class="dropdown-item" href="meter_datos.html">Meter Datos</a></li>
+            <li><a class="dropdown-item" href="meterdatos01.html">Insertar Datos Spiderman</a></li>
+            <li><a class="dropdown-item" href="meterdatos02.html">Insertar Datos Superman</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 2 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 2</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales01.html">Superheroes</a></li>
+            <li><a class="dropdown-item" href="relacionales02.html">Cine</a></li>
+            <li><a class="dropdown-item" href="form.html">Anime</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="capturador.html">Agregar Personaje</a></li>
+            <li><a class="dropdown-item" href="formulario_cine.html">Agregar Pelicula</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 3 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 3</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="pokedex.html">Pokedex</a></li>
+            <li><a class="dropdown-item" href="peliculas.html">Peliculas</a></li>
+            <li><a class="dropdown-item" href="dinosaurios.html">Dinosaurios</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="wrapper">
+  <ul class="nav nav-tabs" id="cineTabs">
+    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab-peliculas">🎬 Películas</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-directores">🎥 Directores</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-actores">🌟 Actores</a></li>
+  </ul>
+
+  <div class="tab-content tab-contenedor">
+
+    <!-- TAB 1: PELÍCULAS -->
+    <div class="tab-pane fade show active" id="tab-peliculas">
+      <table>
+        <thead><tr>
+          <th>ID</th><th>Título</th><th>Año</th><th>Director</th><th>Actores</th><th>Personajes</th>
+        </tr></thead>
+        <tbody id="peliculas-body">
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB 2: DIRECTORES -->
+    <div class="tab-pane fade" id="tab-directores">
+      <table>
+        <thead><tr>
+          <th>ID</th><th>Director</th><th>Películas</th>
+        </tr></thead>
+        <tbody id="directores-body">
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB 3: ACTORES -->
+    <div class="tab-pane fade" id="tab-actores">
+      <table>
+        <thead><tr>
+          <th>ID</th><th>Actor</th><th>Películas</th><th>Personajes</th>
+        </tr></thead>
+        <tbody id="actores-body">
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const defaultCineDb = {
+    peliculas: [
+      { id: 1, titulo: "El Padrino", anio: 1972, directorId: 1 },
+      { id: 2, titulo: "Pulp Fiction", anio: 1994, directorId: 2 },
+      { id: 3, titulo: "Inception", anio: 2010, directorId: 3 }
+    ],
+    directores: [
+      { id: 1, nombre: "Francis Ford Coppola" },
+      { id: 2, nombre: "Quentin Tarantino" },
+      { id: 3, nombre: "Christopher Nolan" }
+    ],
+    actores: [
+      { id: 1, nombre: "Marlon Brando" },
+      { id: 2, nombre: "Al Pacino" },
+      { id: 3, nombre: "John Travolta" },
+      { id: 4, nombre: "Samuel L. Jackson" },
+      { id: 5, nombre: "Leonardo DiCaprio" },
+      { id: 6, nombre: "Joseph Gordon-Levitt" }
+    ],
+    peliculaactor: [
+      { peliculaId: 1, actorId: 1, personaje: "Don Corleone" },
+      { peliculaId: 1, actorId: 2, personaje: "Michael Corleone" },
+      { peliculaId: 2, actorId: 3, personaje: "Vincent Vega" },
+      { peliculaId: 2, actorId: 4, personaje: "Jules Winnfield" },
+      { peliculaId: 3, actorId: 5, personaje: "Cobb" },
+      { peliculaId: 3, actorId: 6, personaje: "Arthur" }
+    ]
+  };
+
+  function loadDb() {
+    let dbStr = localStorage.getItem('cine_db');
+    if (!dbStr) {
+      localStorage.setItem('cine_db', JSON.stringify(defaultCineDb));
+      return defaultCineDb;
+    }
+    return JSON.parse(dbStr);
+  }
+
+  function render() {
+    const db = loadDb();
+
+    // 1) Películas
+    const peliculasBody = document.getElementById('peliculas-body');
+    if (db.peliculas.length === 0) {
+      peliculasBody.innerHTML = `<tr><td colspan='6' class='msg-vacio'>No hay películas registradas. <a href='formulario_cine.html' style='color:#facc15'>Agregar una ➕</a></td></tr>`;
+    } else {
+      peliculasBody.innerHTML = db.peliculas.map(p => {
+        const dir = db.directores.find(d => d.id === p.directorId);
+        const rels = db.peliculaactor.filter(pa => pa.peliculaId === p.id);
+        const actorNames = rels.map(r => {
+          const a = db.actores.find(ac => ac.id === r.actorId);
+          return a ? a.nombre : '';
+        }).filter(Boolean).join(', ');
+        const characters = rels.map(r => r.personaje).filter(Boolean).join(', ');
+
+        return `
+          <tr>
+            <td>${p.id}</td>
+            <td><strong>${p.titulo}</strong></td>
+            <td>${p.anio || '—'}</td>
+            <td>${dir ? dir.nombre : '—'}</td>
+            <td><span class='badge-tag'>${actorNames || '—'}</span></td>
+            <td>${characters || '—'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // 2) Directores
+    const directoresBody = document.getElementById('directores-body');
+    if (db.directores.length === 0) {
+      directoresBody.innerHTML = `<tr><td colspan='3' class='msg-vacio'>No hay directores registrados.</td></tr>`;
+    } else {
+      directoresBody.innerHTML = db.directores.map(d => {
+        const pTitles = db.peliculas.filter(p => p.directorId === d.id).map(p => p.titulo).join(', ');
+        return `
+          <tr>
+            <td>${d.id}</td>
+            <td><strong>${d.nombre}</strong></td>
+            <td>${pTitles || '—'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // 3) Actores
+    const actoresBody = document.getElementById('actores-body');
+    if (db.actores.length === 0) {
+      actoresBody.innerHTML = `<tr><td colspan='4' class='msg-vacio'>No hay actores registrados.</td></tr>`;
+    } else {
+      actoresBody.innerHTML = db.actores.map(a => {
+        const rels = db.peliculaactor.filter(pa => pa.actorId === a.id);
+        const pTitles = rels.map(r => {
+          const p = db.peliculas.find(pel => pel.id === r.peliculaId);
+          return p ? p.titulo : '';
+        }).filter(Boolean).join(', ');
+        const characters = rels.map(r => r.personaje).filter(Boolean).join(', ');
+
+        return `
+          <tr>
+            <td>${a.id}</td>
+            <td><strong>${a.nombre}</strong></td>
+            <td>${pTitles || '—'}</td>
+            <td><span class='badge-tag'>${characters || '—'}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', render);
+</script>
+</body>
+</html>

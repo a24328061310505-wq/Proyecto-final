@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Banda - Emiliano</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { background: linear-gradient(135deg, #020c0f, #0a2a2f, #020c0f); color: #e2e8f0; font-family: 'Rajdhani', sans-serif; min-height: 100vh; }
+h1 { font-family: 'Metal Mania', cursive; color: #2dd4bf; text-align: center; font-size: 2.5rem; text-shadow: 0 0 20px rgba(45,212,191,0.5); margin: 30px 0 10px; }
+.navbar {
+    position: relative;
+    z-index: 1030;
+    background: rgba(2,12,15,0.95) !important;
+    border-bottom: 2px solid #2dd4bf;
+    backdrop-filter: blur(10px);
+}
+.navbar-brand { color: #2dd4bf !important; font-family: 'Metal Mania', cursive; }
+.navbar a { color: #e2e8f0 !important; font-weight: 600; transition: 0.3s; }
+.navbar a:hover { color: #2dd4bf !important; }
+.dropdown-menu {
+    z-index: 1050 !important;
+    background: #041a1e;
+    border: 1px solid #2dd4bf;
+}
+.dropdown-item { color: #e2e8f0 !important; }
+.dropdown-item:hover { background: rgba(45,212,191,0.2) !important; color: #2dd4bf !important; }
+.form-card { background: rgba(2,12,15,0.9); border: 1px solid rgba(45,212,191,0.3); border-radius: 16px; box-shadow: 0 0 30px rgba(45,212,191,0.15); padding: 35px 40px; max-width: 750px; margin: 40px auto 60px; }
+.section-title { font-family: 'Metal Mania', cursive; color: #5eead4; font-size: 1.2rem; border-bottom: 1px solid rgba(45,212,191,0.3); padding-bottom: 8px; margin: 25px 0 15px; }
+label { font-weight: 600; color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; display: block; }
+input[type="text"], input[type="number"], input[type="date"] { width: 100%; padding: 11px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(45,212,191,0.3); border-radius: 8px; color: #e2e8f0; font-family: 'Rajdhani', sans-serif; font-size: 1rem; transition: 0.3s; margin-bottom: 16px; }
+input:focus { outline: none; border-color: #2dd4bf; box-shadow: 0 0 8px rgba(45,212,191,0.35); background: rgba(45,212,191,0.07); }
+.btn-guardar { background: linear-gradient(90deg, #0d9488, #2dd4bf); color: #000; font-weight: 700; font-size: 1.1rem; border: none; border-radius: 10px; padding: 12px 35px; cursor: pointer; transition: 0.3s; width: 100%; margin-top: 10px; font-family: 'Metal Mania', cursive; letter-spacing: 1px; }
+.btn-guardar:hover { transform: scale(1.02); box-shadow: 0 0 15px rgba(45,212,191,0.5); }
+.alerta { border-radius: 10px; padding: 14px 20px; margin: 20px auto; max-width: 750px; font-weight: 600; }
+.alerta-ok { background: rgba(45,212,191,0.1); border: 1px solid #2dd4bf; color: #5eead4; }
+.alerta-err { background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #fca5a5; }
+.hint { font-size: 0.78rem; color: #64748b; margin-top: -12px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+
+<h1>🎸 Agregar Banda</h1>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Inicio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+                    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <!-- UNIDAD 1 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 1</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales03.html">Bandas de Rock</a></li>
+            <li><a class="dropdown-item" href="formulario_bandas.html">Agregar Banda</a></li>
+            <li><a class="dropdown-item" href="meter_datos.html">Meter Datos</a></li>
+            <li><a class="dropdown-item" href="meterdatos01.html">Insertar Datos Spiderman</a></li>
+            <li><a class="dropdown-item" href="meterdatos02.html">Insertar Datos Superman</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 2 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 2</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales01.html">Superheroes</a></li>
+            <li><a class="dropdown-item" href="relacionales02.html">Cine</a></li>
+            <li><a class="dropdown-item" href="form.html">Anime</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="capturador.html">Agregar Personaje</a></li>
+            <li><a class="dropdown-item" href="formulario_cine.html">Agregar Pelicula</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 3 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 3</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="pokedex.html">Pokedex</a></li>
+            <li><a class="dropdown-item" href="peliculas.html">Peliculas</a></li>
+            <li><a class="dropdown-item" href="dinosaurios.html">Dinosaurios</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div id="alert-container"></div>
+
+<div class="form-card">
+  <form id="bandasForm">
+
+    <div class="section-title">🎵 Datos de la Banda</div>
+    <label>Nombre de la banda</label>
+    <input type="text" id="nombre_banda" placeholder="Ej: Nirvana" required>
+    <label>País de origen</label>
+    <input type="text" id="pais_origen" placeholder="Ej: Estados Unidos">
+    <label>Año de formación</label>
+    <input type="number" id="anio_formacion" min="1900" max="2099" placeholder="Ej: 1987">
+    <label>Género musical</label>
+    <input type="text" id="genero" placeholder="Ej: Grunge, Post-Rock...">
+
+    <div class="section-title">💿 Álbum</div>
+    <label>Título del álbum</label>
+    <input type="text" id="titulo_album" placeholder="Ej: Nevermind">
+    <label>Año de lanzamiento</label>
+    <input type="number" id="anio_album" min="1900" max="2099" placeholder="Ej: 1991">
+
+    <div class="section-title">🎧 Canciones</div>
+    <p class="hint">Formato: <em>Título (mm:ss), Título (mm:ss)</em></p>
+    <label>Canciones del álbum</label>
+    <input type="text" id="canciones" placeholder="Ej: Smells Like Teen Spirit (05:01), Come As You Are (03:39)">
+
+    <div class="section-title">🥁 Integrante</div>
+    <label>Nombre</label>
+    <input type="text" id="nombre_integrante" placeholder="Ej: Kurt Cobain">
+    <label>Instrumento</label>
+    <input type="text" id="instrumento" placeholder="Ej: Voz/Guitarra">
+    <label>Fecha de nacimiento</label>
+    <input type="date" id="fecha_nacimiento">
+    <label>Fecha de ingreso a la banda</label>
+    <input type="date" id="fecha_ingreso">
+
+    <button type="submit" class="btn-guardar">💾 Guardar Banda</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('bandasForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    let dbStr = localStorage.getItem('bandas_db');
+    let db = dbStr ? JSON.parse(dbStr) : { bandas: [], albumes: [], canciones: [], integrantes: [], banda_integrante: [] };
+
+    let nombreBanda = document.getElementById('nombre_banda').value.trim();
+    let paisOrigen = document.getElementById('pais_origen').value.trim();
+    let anioFormacion = document.getElementById('anio_formacion').value ? parseInt(document.getElementById('anio_formacion').value) : null;
+    let genero = document.getElementById('genero').value.trim();
+
+    let tituloAlbum = document.getElementById('titulo_album').value.trim();
+    let anioAlbum = document.getElementById('anio_album').value ? parseInt(document.getElementById('anio_album').value) : null;
+
+    let cancionesRaw = document.getElementById('canciones').value.trim();
+
+    let nombreIntegrante = document.getElementById('nombre_integrante').value.trim();
+    let instrumento = document.getElementById('instrumento').value.trim();
+    let fechaNacimiento = document.getElementById('fecha_nacimiento').value || null;
+    let fechaIngreso = document.getElementById('fecha_ingreso').value || null;
+
+    if (!nombreBanda) return;
+
+    // 1) Insertar banda
+    let bandaId = (db.bandas.reduce((max, b) => b.id > max ? b.id : max, 0) || 0) + 1;
+    db.bandas.push({
+      id: bandaId,
+      nombre: nombreBanda,
+      pais_origen: paisOrigen,
+      anio_formacion: anioFormacion,
+      genero: genero
+    });
+
+    // 2) Insertar álbum
+    let albumId = null;
+    if (tituloAlbum) {
+      albumId = (db.albumes.reduce((max, a) => a.id > max ? a.id : max, 0) || 0) + 1;
+      db.albumes.push({
+        id: albumId,
+        titulo: tituloAlbum,
+        anio_lanzamiento: anioAlbum,
+        id_banda: bandaId
+      });
+    }
+
+    // 3) Insertar canciones
+    if (albumId && cancionesRaw) {
+      let items = cancionesRaw.split(',').map(i => i.trim()).filter(Boolean);
+      items.forEach(item => {
+        let tituloC = item;
+        let duracion = null;
+        let match = item.match(/^(.+?)\s*\((\d{1,2}:\d{2})\)\s*$/);
+        if (match) {
+          tituloC = match[1].trim();
+          let parts = match[2].split(':');
+          let min = parseInt(parts[0]);
+          let sec = parseInt(parts[1]);
+          duracion = `00:${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+        }
+        let cancionId = (db.canciones.reduce((max, c) => c.id > max ? c.id : max, 0) || 0) + 1;
+        db.canciones.push({
+          id: cancionId,
+          titulo: tituloC,
+          duracion: duracion,
+          id_album: albumId
+        });
+      });
+    }
+
+    // 4) Insertar integrante + relación
+    if (nombreIntegrante) {
+      let integranteId = (db.integrantes.reduce((max, i) => i.id > max ? i.id : max, 0) || 0) + 1;
+      db.integrantes.push({
+        id: integranteId,
+        nombre: nombreIntegrante,
+        instrumento: instrumento,
+        fecha_nacimiento: fechaNacimiento
+      });
+
+      db.banda_integrante.push({
+        id_banda: bandaId,
+        id_integrante: integranteId,
+        fecha_ingreso: fechaIngreso
+      });
+    }
+
+    localStorage.setItem('bandas_db', JSON.stringify(db));
+    document.getElementById('alert-container').innerHTML = `<div class="alerta alerta-ok">✅ Banda "${nombreBanda}" agregada correctamente.</div>`;
+    this.reset();
+  });
+</script>
+</body>
+</html>

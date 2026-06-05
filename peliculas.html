@@ -1,0 +1,548 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Películas - Emiliano</title>
+  <meta name="description" content="Explorador de películas populares usando la API de The Movie Database">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #f5c518;
+      --dark: #0a0a0f;
+      --dark2: #12121a;
+      --card-bg: #1a1a2e;
+      --accent: #e50914;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--dark);
+      color: #e2e8f0;
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: relative;
+      z-index: 1030;
+      background: rgba(10,10,15,0.95);
+      border-bottom: 2px solid var(--accent);
+      backdrop-filter: blur(12px);
+      padding: 12px 0;
+    }
+    .navbar-brand {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--gold) !important;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+    }
+    .navbar a { color: #e2e8f0 !important; font-weight: 600; }
+    .navbar a:hover { color: var(--gold) !important; }
+    .dropdown-menu {
+      z-index: 1050 !important;
+      background: #12121a;
+      border: 1px solid rgba(245,197,24,0.3);
+    }
+    .dropdown-item { color: #e2e8f0 !important; }
+    .dropdown-item:hover {
+      background: rgba(245,197,24,0.15) !important;
+      color: var(--gold) !important;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #0a0a0f 0%, #1a0005 50%, #0a0a0f 100%);
+      padding: 60px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '🎬';
+      position: absolute;
+      font-size: 300px;
+      opacity: 0.03;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(245,197,24,0.5);
+      margin-bottom: 10px;
+      letter-spacing: 4px;
+    }
+    .hero p {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    /* ===== SEARCH ===== */
+    .search-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #search-input {
+      background: rgba(255,255,255,0.07);
+      border: 2px solid rgba(245,197,24,0.4);
+      border-radius: 50px;
+      color: white;
+      padding: 12px 25px;
+      font-size: 1rem;
+      font-family: 'Rajdhani', sans-serif;
+      width: 420px;
+      max-width: 100%;
+      transition: all 0.3s;
+      outline: none;
+    }
+    #search-input:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.1);
+      box-shadow: 0 0 20px rgba(245,197,24,0.2);
+    }
+    #search-input::placeholder { color: #64748b; }
+
+    #btn-search {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 30px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+    }
+    #btn-search:hover {
+      background: #ff1e2d;
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(229,9,20,0.4);
+    }
+
+    #btn-reset {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      border-radius: 50px;
+      padding: 12px 25px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    #btn-reset:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .section-header {
+      padding: 30px 20px 10px;
+      text-align: center;
+    }
+    .section-header h2 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--gold);
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 10px auto;
+    }
+
+    /* ===== GRID ===== */
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+      padding: 20px 40px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ===== CARD ===== */
+    .movie-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: all 0.35s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .movie-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--gold);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 20px rgba(245,197,24,0.2);
+    }
+
+    .movie-poster {
+      width: 100%;
+      aspect-ratio: 2/3;
+      object-fit: cover;
+      display: block;
+    }
+    .no-poster {
+      width: 100%;
+      aspect-ratio: 2/3;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .movie-info {
+      padding: 14px 14px 16px;
+    }
+    .movie-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #f1f5f9;
+      margin-bottom: 8px;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .movie-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .movie-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .star { color: var(--gold); }
+    .rating-high { color: #22c55e; }
+    .rating-mid  { color: var(--gold); }
+    .rating-low  { color: var(--accent); }
+
+    .movie-year {
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    /* Overlay hover */
+    .movie-card::after {
+      content: '▶ Ver más';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      aspect-ratio: 2/3;
+      background: rgba(229,9,20,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 16px 16px 0 0;
+    }
+    .movie-card:hover::after { opacity: 1; }
+
+    /* ===== LOADING ===== */
+    .loading {
+      text-align: center;
+      padding: 60px;
+      font-family: 'Orbitron', sans-serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+    }
+    .spinner {
+      width: 50px; height: 50px;
+      border: 4px solid rgba(245,197,24,0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== NO RESULTS ===== */
+    .no-results {
+      text-align: center;
+      padding: 80px 20px;
+      color: #475569;
+      font-size: 1.1rem;
+    }
+    .no-results .icon { font-size: 4rem; margin-bottom: 15px; }
+
+    /* ===== MODAL ===== */
+    .modal-content {
+      background: #12121a;
+      border: 1px solid rgba(245,197,24,0.3);
+      border-radius: 20px;
+      color: white;
+    }
+    .modal-header {
+      border-bottom: 1px solid rgba(245,197,24,0.2);
+    }
+    .modal-title {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    .btn-close { filter: invert(1); }
+    .modal-backdrop { backdrop-filter: blur(5px); }
+
+    #modal-poster {
+      width: 100%;
+      border-radius: 12px;
+      max-height: 400px;
+      object-fit: cover;
+    }
+    .modal-meta span {
+      display: inline-block;
+      background: rgba(245,197,24,0.15);
+      border: 1px solid rgba(245,197,24,0.3);
+      color: var(--gold);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 3px;
+    }
+    #modal-overview {
+      color: #94a3b8;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #334155;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .movies-grid { padding: 20px 16px 40px; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">🎬 EOLIANO</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+                    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <!-- UNIDAD 1 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 1</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales03.html">Bandas de Rock</a></li>
+            <li><a class="dropdown-item" href="formulario_bandas.html">Agregar Banda</a></li>
+            <li><a class="dropdown-item" href="meter_datos.html">Meter Datos</a></li>
+            <li><a class="dropdown-item" href="meterdatos01.html">Insertar Datos Spiderman</a></li>
+            <li><a class="dropdown-item" href="meterdatos02.html">Insertar Datos Superman</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 2 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 2</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales01.html">Superheroes</a></li>
+            <li><a class="dropdown-item" href="relacionales02.html">Cine</a></li>
+            <li><a class="dropdown-item" href="form.html">Anime</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="capturador.html">Agregar Personaje</a></li>
+            <li><a class="dropdown-item" href="formulario_cine.html">Agregar Pelicula</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 3 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 3</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="pokedex.html">Pokedex</a></li>
+            <li><a class="dropdown-item" href="peliculas.html">Peliculas</a></li>
+            <li><a class="dropdown-item" href="dinosaurios.html">Dinosaurios</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>🎥 PELÍCULAS</h1>
+  <p>Explora las películas más populares del momento</p>
+  <div class="search-wrapper">
+    <input type="text" id="search-input" placeholder="🔍 Buscar película..." />
+    <button id="btn-search">BUSCAR</button>
+    <button id="btn-reset">Popular</button>
+  </div>
+</div>
+
+<!-- SECTION HEADER -->
+<div class="section-header">
+  <h2 id="section-title">🔥 Más Populares</h2>
+  <div class="divider"></div>
+</div>
+
+<!-- GRID -->
+<div class="movies-grid" id="movies-grid">
+  <div class="loading" id="loading" style="grid-column:1/-1">
+    <div class="spinner"></div>
+    CARGANDO PELÍCULAS...
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="movieModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modal-title">Título</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <img id="modal-poster" src="" alt="Poster" onerror="this.src=''">
+          </div>
+          <div class="col-md-8">
+            <div class="modal-meta" id="modal-meta"></div>
+            <p id="modal-overview"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Datos proporcionados por <strong style="color:var(--gold)">The Movie Database (TMDB)</strong> · Emiliano 4B Vespertino
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const API_KEY  = '3fd2be6f0c70a2a598f084ddfb75487c';
+  const API_URL  = `https://api.themoviedb.org/3/discover/movie?sort_by=popularity.desc&api_key=${API_KEY}&page=1`;
+  const IMG_PATH = 'https://image.tmdb.org/t/p/w500';
+  const SEARCH_API = `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&query=`;
+
+  const grid        = document.getElementById('movies-grid');
+  const loading     = document.getElementById('loading');
+  const searchInput = document.getElementById('search-input');
+  const sectionTitle= document.getElementById('section-title');
+
+  // ── Fetch y render ──────────────────────────────────────────
+  async function fetchMovies(url) {
+    grid.innerHTML = '<div class="loading" style="grid-column:1/-1"><div class="spinner"></div>CARGANDO...</div>';
+    try {
+      const res  = await fetch(url);
+      const data = await res.json();
+      renderMovies(data.results || []);
+    } catch(e) {
+      grid.innerHTML = '<div class="no-results"><div class="icon">⚠️</div>Error al cargar. Verifica tu conexión.</div>';
+    }
+  }
+
+  function renderMovies(movies) {
+    if (!movies.length) {
+      grid.innerHTML = '<div class="no-results" style="grid-column:1/-1"><div class="icon">🔍</div>No se encontraron películas.</div>';
+      return;
+    }
+    grid.innerHTML = movies.map(m => {
+      const score     = m.vote_average ? m.vote_average.toFixed(1) : 'N/A';
+      const ratingClass = m.vote_average >= 7 ? 'rating-high' : m.vote_average >= 5 ? 'rating-mid' : 'rating-low';
+      const year      = m.release_date ? m.release_date.slice(0,4) : '—';
+      const poster    = m.poster_path
+        ? `<img class="movie-poster" src="${IMG_PATH}${m.poster_path}" alt="${m.title}" loading="lazy">`
+        : `<div class="no-poster">🎬</div>`;
+      return `
+        <div class="movie-card" onclick="openModal(${m.id})">
+          ${poster}
+          <div class="movie-info">
+            <div class="movie-title">${m.title}</div>
+            <div class="movie-meta">
+              <div class="movie-rating">
+                <span class="star">★</span>
+                <span class="${ratingClass}">${score}</span>
+              </div>
+              <span class="movie-year">${year}</span>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ── Modal ───────────────────────────────────────────────────
+  async function openModal(id) {
+    const res  = await fetch(`https://api.themoviedb.org/3/movie/${id}?api_key=${API_KEY}&language=es-MX`);
+    const m    = await res.json();
+    document.getElementById('modal-title').textContent = m.title;
+    const poster = document.getElementById('modal-poster');
+    poster.src = m.poster_path ? `${IMG_PATH}${m.poster_path}` : '';
+    poster.style.display = m.poster_path ? 'block' : 'none';
+
+    const score = m.vote_average ? m.vote_average.toFixed(1) : 'N/A';
+    const year  = m.release_date ? m.release_date.slice(0,4) : '—';
+    const genres= (m.genres || []).map(g => `<span>${g.name}</span>`).join('');
+    document.getElementById('modal-meta').innerHTML =
+      `<span>⭐ ${score}</span><span>📅 ${year}</span><span>⏱ ${m.runtime || '?'} min</span>${genres}`;
+    document.getElementById('modal-overview').textContent =
+      m.overview || 'Sin descripción disponible.';
+
+    new bootstrap.Modal(document.getElementById('movieModal')).show();
+  }
+
+  // ── Búsqueda ────────────────────────────────────────────────
+  document.getElementById('btn-search').addEventListener('click', () => {
+    const q = searchInput.value.trim();
+    if (!q) return;
+    sectionTitle.textContent = `🔍 Resultados: "${q}"`;
+    fetchMovies(SEARCH_API + encodeURIComponent(q));
+  });
+
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('btn-search').click();
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    searchInput.value = '';
+    sectionTitle.textContent = '🔥 Más Populares';
+    fetchMovies(API_URL);
+  });
+
+  // ── Inicio ──────────────────────────────────────────────────
+  fetchMovies(API_URL);
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dinosaurios - Emiliano</title>
+  <meta name="description" content="Explorador de dinosaurios usando DinoAPI">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="estilosdinosaurio.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">🦖 EOLIANO</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+                    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <!-- UNIDAD 1 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 1</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales03.html">Bandas de Rock</a></li>
+            <li><a class="dropdown-item" href="formulario_bandas.html">Agregar Banda</a></li>
+            <li><a class="dropdown-item" href="meter_datos.html">Meter Datos</a></li>
+            <li><a class="dropdown-item" href="meterdatos01.html">Insertar Datos Spiderman</a></li>
+            <li><a class="dropdown-item" href="meterdatos02.html">Insertar Datos Superman</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 2 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 2</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales01.html">Superheroes</a></li>
+            <li><a class="dropdown-item" href="relacionales02.html">Cine</a></li>
+            <li><a class="dropdown-item" href="form.html">Anime</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="capturador.html">Agregar Personaje</a></li>
+            <li><a class="dropdown-item" href="formulario_cine.html">Agregar Pelicula</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 3 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 3</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="pokedex.html">Pokedex</a></li>
+            <li><a class="dropdown-item" href="peliculas.html">Peliculas</a></li>
+            <li><a class="dropdown-item" href="dinosaurios.html">Dinosaurios</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>🦖 DINOSAURIOS</h1>
+  <p>Explora la fauna prehistórica a través de DinoAPI</p>
+  <div class="search-wrapper">
+    <input type="text" id="search-input" placeholder="🔍 Buscar dinosaurio..." />
+    <button id="btn-search">BUSCAR</button>
+    <button id="btn-reset">Ver todos</button>
+  </div>
+</div>
+
+<!-- SECTION HEADER -->
+<div class="section-header">
+  <h2 id="section-title">🦖 Registro de Especies</h2>
+  <div class="divider"></div>
+</div>
+
+<!-- GRID -->
+<div class="dinos-grid" id="dinos-grid">
+  <div class="loading" id="loading" style="grid-column:1/-1">
+    <div class="spinner"></div>
+    CARGANDO DINOSAURIOS...
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="dinoModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modal-title">Nombre</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-5">
+            <img id="modal-image" src="" alt="Dinosaurio" onerror="this.style.display='none'">
+          </div>
+          <div class="col-md-7">
+            <div class="modal-meta" id="modal-meta"></div>
+            <p id="modal-description"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Datos proporcionados por <strong style="color:var(--accent)">DinoAPI</strong> · Emiliano 4B Vespertino
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const API_URL = 'https://dinoapi.onrender.com/dinos';
+
+  const grid        = document.getElementById('dinos-grid');
+  const searchInput = document.getElementById('search-input');
+  const sectionTitle= document.getElementById('section-title');
+  const btnSearch   = document.getElementById('btn-search');
+  const btnReset    = document.getElementById('btn-reset');
+
+  const fallbackDinos = [
+    {
+      name: "Tyrannosaurus Rex",
+      diet: "Carnivore",
+      period: "Late Cretaceous",
+      type: "Theropod",
+      region: "North America",
+      height: "3.7 - 6.1 m",
+      weight: "4500 - 8000 kg",
+      length: "12 - 13 m",
+      description: "Uno de los depredadores terrestres más grandes y temibles de todos los tiempos. Poseía una mordida extremadamente poderosa.",
+      image: "https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=600"
+    },
+    {
+      name: "Triceratops",
+      diet: "Herbivore",
+      period: "Late Cretaceous",
+      type: "Ceratopsian",
+      region: "North America",
+      height: "3.0 m",
+      weight: "6000 - 12000 kg",
+      length: "8 - 9 m",
+      description: "Dinosaurio herbívoro acorazado con tres cuernos faciales y una gran gola ósea protectora en la cabeza.",
+      image: "https://images.unsplash.com/photo-1606856521215-95383ce8803c?w=600"
+    },
+    {
+      name: "Velociraptor",
+      diet: "Carnivore",
+      period: "Late Cretaceous",
+      type: "Theropod",
+      region: "Asia",
+      height: "0.5 m",
+      weight: "15 kg",
+      length: "2.0 m",
+      description: "Depredador bípedo ágil y veloz con una gran garra curva en cada pie trasero, utilizada para someter a sus presas.",
+      image: "https://images.unsplash.com/photo-1517926967794-5211283d5a42?w=600"
+    },
+    {
+      name: "Stegosaurus",
+      diet: "Herbivore",
+      period: "Late Jurassic",
+      type: "Stegosaurid",
+      region: "North America / Europe",
+      height: "2.7 m",
+      weight: "3000 - 5000 kg",
+      length: "9.0 m",
+      description: "Herbívoro lento caracterizado por dos placas óseas en su lomo y espinas defensivas al final de su cola.",
+      image: "https://images.unsplash.com/photo-1525869916826-972885c91c1e?w=600"
+    },
+    {
+      name: "Brachiosaurus",
+      diet: "Herbivore",
+      period: "Late Jurassic",
+      type: "Sauropod",
+      region: "North America",
+      height: "12 - 16 m",
+      weight: "30000 - 50000 kg",
+      length: "22 - 26 m",
+      description: "Saurópodo gigantesco de cuello largo con extremidades delanteras más altas que las traseras, similar a una jirafa.",
+      image: "https://images.unsplash.com/photo-1582967788606-a171c1080cb0?w=600"
+    }
+  ];
+
+  let allDinos = [];
+
+  // ── Fetch y render ──────────────────────────────────────────
+  async function fetchDinos() {
+    grid.innerHTML = '<div class="loading" style="grid-column:1/-1"><div class="spinner"></div>CARGANDO...</div>';
+    try {
+      const res  = await fetch(API_URL);
+      const data = await res.json();
+      allDinos = data || [];
+      renderDinos(allDinos);
+    } catch(e) {
+      console.warn("DinoAPI failed, loading local fallback records", e);
+      allDinos = fallbackDinos;
+      sectionTitle.innerHTML = '🦖 Registro de Especies <span class="badge bg-warning text-dark fs-6 ms-2">Modo Offline</span>';
+      renderDinos(allDinos);
+    }
+  }
+
+  function renderDinos(dinos) {
+    if (!dinos || !dinos.length) {
+      grid.innerHTML = '<div class="no-results" style="grid-column:1/-1"><div class="icon">🔍</div>No se encontraron dinosaurios.</div>';
+      return;
+    }
+    grid.innerHTML = dinos.map((d, index) => {
+      // Determinar clase de dieta
+      let dietClass = 'diet-omnivore';
+      const diet = (d.diet || '').toLowerCase();
+      if (diet.includes('herbivore') || diet.includes('herbívor')) {
+        dietClass = 'diet-herbivore';
+      } else if (diet.includes('carnivore') || diet.includes('carnívor')) {
+        dietClass = 'diet-carnivore';
+      }
+
+      const imageTag = d.image
+        ? `<img class="dino-image" src="${d.image}" alt="${d.name}" loading="lazy" onerror="this.outerHTML='<div class=no-image>🦖</div>'">`
+        : `<div class="no-image">🦖</div>`;
+
+      return `
+        <div class="dino-card" onclick="openModal(${index})">
+          ${imageTag}
+          <div class="dino-info">
+            <div class="dino-title">${d.name}</div>
+            <div class="dino-meta">
+              <span class="dino-diet ${dietClass}">${d.diet || 'Desconocido'}</span>
+              <span class="dino-period">${d.period || '—'}</span>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ── Modal ───────────────────────────────────────────────────
+  function openModal(index) {
+    const d = allDinos[index];
+    if (!d) return;
+
+    document.getElementById('modal-title').textContent = d.name;
+    const modalImage = document.getElementById('modal-image');
+    if (d.image) {
+      modalImage.src = d.image;
+      modalImage.style.display = 'block';
+    } else {
+      modalImage.style.display = 'none';
+    }
+
+    document.getElementById('modal-meta').innerHTML = `
+      <span>Diet: ${d.diet || 'Unknown'}</span>
+      <span>Period: ${d.period || 'Unknown'}</span>
+      <span>Type: ${d.type || 'Unknown'}</span>
+      <span>Region: ${d.region || 'Unknown'}</span>
+      <span>Height: ${d.height || '—'}</span>
+      <span>Weight: ${d.weight || '—'}</span>
+      <span>Length: ${d.length || '—'}</span>
+    `;
+    
+    document.getElementById('modal-description').textContent = d.description || 'Sin descripción disponible.';
+
+    new bootstrap.Modal(document.getElementById('dinoModal')).show();
+  }
+
+  // ── Búsqueda ────────────────────────────────────────────────
+  function filterDinos() {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      sectionTitle.textContent = '🦖 Registro de Especies';
+      renderDinos(allDinos);
+      return;
+    }
+    sectionTitle.textContent = `🔍 Resultados: "${q}"`;
+    const filtered = allDinos.filter(d => 
+      (d.name || '').toLowerCase().includes(q) || 
+      (d.diet || '').toLowerCase().includes(q) || 
+      (d.period || '').toLowerCase().includes(q)
+    );
+    renderDinos(filtered);
+  }
+
+  btnSearch.addEventListener('click', filterDinos);
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') filterDinos();
+  });
+
+  btnReset.addEventListener('click', () => {
+    searchInput.value = '';
+    sectionTitle.textContent = '🦖 Registro de Especies';
+    renderDinos(allDinos);
+  });
+
+  // ── Inicio ──────────────────────────────────────────────────
+  fetchDinos();
+</script>
+</body>
+</html>

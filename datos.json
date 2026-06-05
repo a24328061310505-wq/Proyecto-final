@@ -1,0 +1,112 @@
+{
+  "personajes": [
+    {
+      "id": 1,
+      "nombre": "Peter Parker",
+      "alias": "Spider-Man",
+      "fechacreacion": "1962-08-01",
+      "descripcion": "El superhéroe que teje telarañas."
+    },
+    {
+      "id": 2,
+      "nombre": "Tony Stark",
+      "alias": "Iron Man",
+      "fechacreacion": "1963-03-01",
+      "descripcion": "Genio, multimillonario, playboy y filántropo."
+    },
+    {
+      "id": 3,
+      "nombre": "Steve Rogers",
+      "alias": "Captain America",
+      "fechacreacion": "1941-03-01",
+      "descripcion": "El supersoldado con el escudo indestructible."
+    },
+    {
+      "id": 4,
+      "nombre": "Natasha Romanoff",
+      "alias": "Black Widow",
+      "fechacreacion": "1964-04-01",
+      "descripcion": "Espía y luchadora experta."
+    },
+    {
+      "id": 5,
+      "nombre": "Bruce Banner",
+      "alias": "Hulk",
+      "fechacreacion": "1962-05-01",
+      "descripcion": "Se convierte en un gigante verde cuando se enfurece."
+    }
+  ],
+  "comics": [
+    {
+      "id": 1,
+      "titulo": "The Amazing Spider-Man #1",
+      "anio": 1963,
+      "descripcion": "El debut de Spider-Man."
+    },
+    {
+      "id": 2,
+      "titulo": "Tales of Suspense #39",
+      "anio": 1963,
+      "descripcion": "El nacimiento de Iron Man."
+    },
+    {
+      "id": 3,
+      "titulo": "Captain America Comics #1",
+      "anio": 1941,
+      "descripcion": "La primera aparición del Capitán América."
+    },
+    {
+      "id": 4,
+      "titulo": "Tales of Suspense #52",
+      "anio": 1964,
+      "descripcion": "La presentación de Black Widow."
+    },
+    {
+      "id": 5,
+      "titulo": "The Incredible Hulk #1",
+      "anio": 1962,
+      "descripcion": "El primer cómic de Hulk."
+    }
+  ],
+  "superpoderes": [
+    {
+      "id": 1,
+      "nombre": "Trepar paredes",
+      "descripcion": "Spider-Man puede adherirse a superficies verticales y techos."
+    },
+    {
+      "id": 2,
+      "nombre": "Traje de Iron Man",
+      "descripcion": "Tony Stark utiliza una armadura con numerosas habilidades."
+    },
+    {
+      "id": 3,
+      "nombre": "Suero del supersoldado",
+      "descripcion": "Steve Rogers obtiene fuerza y agilidad sobrehumanas."
+    },
+    {
+      "id": 4,
+      "nombre": "Espionaje y combate",
+      "descripcion": "Black Widow es experta en espionaje y combate mano a mano."
+    },
+    {
+      "id": 5,
+      "nombre": "Transformación",
+      "descripcion": "Bruce Banner se convierte en Hulk con una gran fuerza."
+    }
+  ],
+  "personajeSuperpoder": [
+    { "personajeId": 1, "superpoderId": 1 },
+    { "personajeId": 2, "superpoderId": 2 },
+    { "personajeId": 3, "superpoderId": 3 },
+    { "personajeId": 4, "superpoderId": 4 },
+    { "personajeId": 5, "superpoderId": 5 }
+  ],
+  "personajeComic": [
+    { "personajeId": 1, "comicId": 1 },
+    { "personajeId": 2, "comicId": 2 },
+    { "personajeId": 3, "comicId": 3 },
+    { "personajeId": 4, "comicId": 4 },
+    { "personajeId": 5, "comicId": 5 }
+  ]
+}

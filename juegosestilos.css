@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+    --bg-primary: #06060c;
+    --bg-secondary: rgba(13, 13, 33, 0.45);
+    --accent-cyan: #00f2fe;
+    --accent-purple: #9b51e0;
+    --accent-blue: #4facfe;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+    background: radial-gradient(circle at 50% 0%, rgba(155, 81, 224, 0.18), transparent 45%),
+                radial-gradient(circle at 5% 100%, rgba(0, 242, 254, 0.14), transparent 40%),
+                var(--bg-primary);
+    color: var(--text-main);
+    min-height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    background: linear-gradient(135deg, #ffffff 30%, #4facfe 70%, #9b51e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    font-weight: 800;
+}
+
+/* ===== NAVBAR ===== */
+.bat-nav {
+    background: rgba(6, 6, 12, 0.75);
+    border-bottom: 2px solid var(--accent-cyan);
+    backdrop-filter: blur(20px);
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    padding: 0 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
+}
+
+.bat-nav * {
+    box-sizing: border-box;
+}
+
+.bat-nav-brand {
+    color: var(--text-main) !important;
+    font-weight: 800;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 15px 20px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+}
+
+.bat-nav-brand:hover {
+    color: var(--accent-cyan) !important;
+    text-decoration: none;
+}
+
+.bat-nav-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    margin-left: auto;
+}
+
+.bat-nav-item {
+    position: relative;
+}
+
+.bat-nav-link {
+    color: var(--text-muted) !important;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 18px 20px;
+    display: block;
+    transition: .3s;
+    font-size: 1.1rem;
+}
+
+.bat-nav-link:hover {
+    color: var(--accent-cyan) !important;
+    text-decoration: none;
+}
+
+.bat-nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(6, 6, 12, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    min-width: 220px;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    padding: 10px;
+}
+
+.bat-nav-item:hover .bat-nav-dropdown {
+    display: flex;
+}
+
+.bat-nav-dropdown a {
+    color: var(--text-muted) !important;
+    padding: 10px 18px;
+    text-decoration: none;
+    transition: .25s;
+    font-size: 14px;
+    border-radius: 10px;
+    border-bottom: none;
+}
+
+.bat-nav-dropdown a:hover {
+    background: linear-gradient(90deg, rgba(0, 242, 254, 0.1), rgba(155, 81, 224, 0.1)) !important;
+    color: var(--text-main) !important;
+    text-decoration: none;
+    padding-left: 22px;
+}
+
+/* ===== JUMBOTRON ===== */
+.jumbotron {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 242, 254, 0.03);
+    margin-top: 120px;
+    padding: 48px;
+    backdrop-filter: blur(20px);
+}
+
+.jumbotron h1 {
+    margin-bottom: 20px;
+}
+
+.jumbotron hr {
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.lead {
+    color: var(--text-main);
+    font-size: 21px;
+    font-weight: 300;
+}
+
+.bat-nav-item.active .bat-nav-dropdown,
+.bat-nav-dropdown.active {
+    display: flex !important;
+}

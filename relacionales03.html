@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bandas de Rock / Rock Alternativo - Emiliano</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sistema de base de datos relacional de bandas de rock y rock alternativo.">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg, #020c0f, #0a2a2f, #020c0f);
+    color: #e2e8f0;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    min-height: 100vh;
+}
+h1 {
+    font-family: 'Metal Mania', cursive;
+    color: #2dd4bf;
+    text-align: center;
+    font-size: 3rem;
+    text-shadow: 0 0 20px rgba(45,212,191,0.6), 0 0 40px rgba(45,212,191,0.3);
+    margin: 30px 0 10px;
+    letter-spacing: 3px;
+}
+h2 {
+    font-family: 'Metal Mania', cursive;
+    text-align: center;
+    color: #5eead4;
+    margin: 30px 0 20px;
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px rgba(94,234,212,0.4);
+}
+.navbar {
+    position: relative;
+    z-index: 1030;
+    background: rgba(2, 12, 15, 0.95) !important;
+    border-bottom: 2px solid #2dd4bf;
+    backdrop-filter: blur(10px);
+}
+.navbar-brand {
+    color: #2dd4bf !important;
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.3rem;
+}
+.navbar a {
+    color: #e2e8f0 !important;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.navbar a:hover {
+    color: #2dd4bf !important;
+}
+.dropdown-menu {
+    z-index: 1050 !important;
+    background: #041a1e;
+    border: 1px solid #2dd4bf;
+}
+.dropdown-item {
+    color: #e2e8f0 !important;
+}
+.dropdown-item:hover {
+    background: rgba(45,212,191,0.2) !important;
+    color: #2dd4bf !important;
+}
+.contenedor-tabla {
+    width: 90%;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(2, 12, 15, 0.85);
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(45,212,191,0.2), 0 0 60px rgba(45,212,191,0.08);
+    border: 1px solid rgba(45,212,191,0.3);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th {
+    background: linear-gradient(90deg, #0f4f4f, #0d9488);
+    color: #fff;
+    padding: 14px 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(45,212,191,0.15);
+    vertical-align: middle;
+}
+tr:nth-child(even) td {
+    background: rgba(45,212,191,0.05);
+}
+tr:hover td {
+    background: rgba(45,212,191,0.12);
+    transition: 0.3s;
+}
+.badge-genero {
+    background: rgba(45,212,191,0.15);
+    color: #5eead4;
+    border: 1px solid rgba(45,212,191,0.4);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+.msg-error {
+    color: #f87171;
+    text-align: center;
+    padding: 20px;
+}
+.msg-vacio {
+    color: #94a3b8;
+    text-align: center;
+    padding: 20px;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #475569;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(45,212,191,0.2);
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎸 Bandas de Rock / Rock Alternativo</h1>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">🏠 Inicio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+                    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <!-- UNIDAD 1 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 1</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales03.html">Bandas de Rock</a></li>
+            <li><a class="dropdown-item" href="formulario_bandas.html">Agregar Banda</a></li>
+            <li><a class="dropdown-item" href="meter_datos.html">Meter Datos</a></li>
+            <li><a class="dropdown-item" href="meterdatos01.html">Insertar Datos Spiderman</a></li>
+            <li><a class="dropdown-item" href="meterdatos02.html">Insertar Datos Superman</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 2 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 2</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="relacionales01.html">Superheroes</a></li>
+            <li><a class="dropdown-item" href="relacionales02.html">Cine</a></li>
+            <li><a class="dropdown-item" href="form.html">Anime</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="capturador.html">Agregar Personaje</a></li>
+            <li><a class="dropdown-item" href="formulario_cine.html">Agregar Pelicula</a></li>
+          </ul>
+        </li>
+        <!-- UNIDAD 3 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Unidad 3</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="pokedex.html">Pokedex</a></li>
+            <li><a class="dropdown-item" href="peliculas.html">Peliculas</a></li>
+            <li><a class="dropdown-item" href="dinosaurios.html">Dinosaurios</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Tabs -->
+<div class="wrapper" style="width:90%; margin:30px auto 60px;">
+
+<ul class="nav nav-tabs" id="bandaTabs" style="border-bottom: 2px solid rgba(45,212,191,0.3);">
+  <li class="nav-item">
+    <a class="nav-link active" data-bs-toggle="tab" href="#tab-albumes"
+       style="color:#94a3b8; border:none; border-bottom:3px solid transparent; font-family:'Metal Mania',cursive; transition:0.3s;">
+      🎵 Bandas y Álbumes
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" data-bs-toggle="tab" href="#tab-integrantes"
+       style="color:#94a3b8; border:none; border-bottom:3px solid transparent; font-family:'Metal Mania',cursive; transition:0.3s;">
+      🥁 Integrantes
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" data-bs-toggle="tab" href="#tab-canciones"
+       style="color:#94a3b8; border:none; border-bottom:3px solid transparent; font-family:'Metal Mania',cursive; transition:0.3s;">
+      🎧 Canciones
+    </a>
+  </li>
+</ul>
+
+<div class="tab-content contenedor-tabla" style="border-radius: 0 16px 16px 16px;">
+
+  <!-- TAB 1: BANDAS Y ÁLBUMES -->
+  <div class="tab-pane fade show active" id="tab-albumes">
+    <table>
+        <thead><tr>
+            <th>ID</th><th>Banda</th><th>País</th><th>Año Formación</th><th>Género</th><th>Álbum</th><th>Año Álbum</th>
+        </tr></thead>
+        <tbody id="albumes-body"></tbody>
+    </table>
+  </div>
+
+  <!-- TAB 2: INTEGRANTES -->
+  <div class="tab-pane fade" id="tab-integrantes">
+    <table>
+        <thead><tr>
+            <th>Banda</th><th>Integrante</th><th>Instrumento</th><th>Fecha Nacimiento</th><th>Fecha Ingreso</th><th>Fecha Salida</th>
+        </tr></thead>
+        <tbody id="integrantes-body"></tbody>
+    </table>
+  </div>
+
+  <!-- TAB 3: CANCIONES -->
+  <div class="tab-pane fade" id="tab-canciones">
+    <table>
+        <thead><tr>
+            <th>Banda</th><th>Álbum</th><th>Año</th><th>Canción</th><th>Duración</th>
+        </tr></thead>
+        <tbody id="canciones-body"></tbody>
+    </table>
+  </div>
+
+</div><!-- /tab-content -->
+</div><!-- /wrapper -->
+
+<footer>
+    &copy; <span id="current-year"></span> Emiliano &mdash; Base de Datos Relacionales &mdash; Bandas de Rock
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+
+  const defaultBandasDb = {
+    bandas: [
+      { id: 1, nombre: "Nirvana", pais_origen: "Estados Unidos", anio_formacion: 1987, genero: "Grunge" },
+      { id: 2, nombre: "Pink Floyd", pais_origen: "Reino Unido", anio_formacion: 1965, genero: "Progressive Rock" }
+    ],
+    albumes: [
+      { id: 1, titulo: "Nevermind", anio_lanzamiento: 1991, id_banda: 1 },
+      { id: 2, titulo: "The Dark Side of the Moon", anio_lanzamiento: 1973, id_banda: 2 }
+    ],
+    canciones: [
+      { id: 1, titulo: "Smells Like Teen Spirit", duracion: "00:05:01", id_album: 1 },
+      { id: 2, titulo: "Come As You Are", duracion: "00:03:39", id_album: 1 },
+      { id: 3, titulo: "Time", duracion: "00:06:53", id_album: 2 },
+      { id: 4, titulo: "Money", duracion: "00:06:22", id_album: 2 }
+    ],
+    integrantes: [
+      { id: 1, nombre: "Kurt Cobain", instrumento: "Voz/Guitarra", fecha_nacimiento: "1967-02-20" },
+      { id: 2, nombre: "Roger Waters", instrumento: "Bajo/Voz", fecha_nacimiento: "1943-09-06" }
+    ],
+    banda_integrante: [
+      { id_banda: 1, id_integrante: 1, fecha_ingreso: "1987-01-01", fecha_salida: "1994-04-05" },
+      { id_banda: 2, id_integrante: 2, fecha_ingreso: "1965-01-01", fecha_salida: "1985-12-31" }
+    ]
+  };
+
+  function loadDb() {
+    let dbStr = localStorage.getItem('bandas_db');
+    if (!dbStr) {
+      localStorage.setItem('bandas_db', JSON.stringify(defaultBandasDb));
+      return defaultBandasDb;
+    }
+    return JSON.parse(dbStr);
+  }
+
+  function render() {
+    const db = loadDb();
+
+    // 1) Bandas y Álbumes
+    const albumesBody = document.getElementById('albumes-body');
+    if (db.bandas.length === 0) {
+      albumesBody.innerHTML = `<tr><td colspan='7' class='msg-vacio'>No hay datos. <a href='formulario_bandas.html' style='color:#2dd4bf'>Agregar banda ➕</a></td></tr>`;
+    } else {
+      let rows = [];
+      db.bandas.forEach(b => {
+        let bandAlbums = db.albumes.filter(a => a.id_banda === b.id);
+        if (bandAlbums.length === 0) {
+          rows.push(`
+            <tr>
+              <td>${b.id}</td>
+              <td><strong>${b.nombre}</strong></td>
+              <td>${b.pais_origen || '—'}</td>
+              <td>${b.anio_formacion || '—'}</td>
+              <td><span class='badge-genero'>${b.genero || '—'}</span></td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          `);
+        } else {
+          bandAlbums.forEach(a => {
+            rows.push(`
+              <tr>
+                <td>${b.id}</td>
+                <td><strong>${b.nombre}</strong></td>
+                <td>${b.pais_origen || '—'}</td>
+                <td>${b.anio_formacion || '—'}</td>
+                <td><span class='badge-genero'>${b.genero || '—'}</span></td>
+                <td>${a.titulo}</td>
+                <td>${a.anio_lanzamiento || '—'}</td>
+              </tr>
+            `);
+          });
+        }
+      });
+      albumesBody.innerHTML = rows.join('');
+    }
+
+    // 2) Integrantes
+    const integrantesBody = document.getElementById('integrantes-body');
+    if (db.banda_integrante.length === 0) {
+      integrantesBody.innerHTML = `<tr><td colspan='6' class='msg-vacio'>No hay integrantes registrados.</td></tr>`;
+    } else {
+      integrantesBody.innerHTML = db.banda_integrante.map(bi => {
+        const b = db.bandas.find(band => band.id === bi.id_banda);
+        const i = db.integrantes.find(integ => integ.id === bi.id_integrante);
+        if (!b || !i) return '';
+        return `
+          <tr>
+            <td><strong>${b.nombre}</strong></td>
+            <td>${i.nombre}</td>
+            <td><span class='badge-genero'>${i.instrumento || '—'}</span></td>
+            <td>${i.fecha_nacimiento || '—'}</td>
+            <td>${bi.fecha_ingreso || '—'}</td>
+            <td>${bi.fecha_salida ? bi.fecha_salida : '<em style="color:#94a3b8">Activo</em>'}</td>
+          </tr>
+        `;
+      }).filter(Boolean).join('');
+    }
+
+    // 3) Canciones
+    const cancionesBody = document.getElementById('canciones-body');
+    let cRows = [];
+    db.bandas.forEach(b => {
+      let bandAlbums = db.albumes.filter(a => a.id_banda === b.id);
+      bandAlbums.forEach(a => {
+        let albumSongs = db.canciones.filter(c => c.id_album === a.id);
+        if (albumSongs.length === 0) {
+          cRows.push(`
+            <tr>
+              <td><strong>${b.nombre}</strong></td>
+              <td>${a.titulo}</td>
+              <td>${a.anio_lanzamiento || '—'}</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          `);
+        } else {
+          albumSongs.forEach(c => {
+            cRows.push(`
+              <tr>
+                <td><strong>${b.nombre}</strong></td>
+                <td>${a.titulo}</td>
+                <td>${a.anio_lanzamiento || '—'}</td>
+                <td>${c.titulo}</td>
+                <td>${c.duracion || '—'}</td>
+              </tr>
+            `);
+          });
+        }
+      });
+    });
+    if (cRows.length === 0) {
+      cancionesBody.innerHTML = `<tr><td colspan='5' class='msg-vacio'>No hay canciones registradas.</td></tr>`;
+    } else {
+      cancionesBody.innerHTML = cRows.join('');
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', render);
+
+  // Mantener el color activo en los tabs
+  document.querySelectorAll('#bandaTabs .nav-link').forEach(function(el) {
+      el.addEventListener('shown.bs.tab', function() {
+          document.querySelectorAll('#bandaTabs .nav-link').forEach(function(t) {
+              t.style.color = '#94a3b8';
+              t.style.borderBottomColor = 'transparent';
+          });
+          this.style.color = '#2dd4bf';
+          this.style.borderBottomColor = '#2dd4bf';
+      });
+  });
+  // Activar el primero por defecto
+  var first = document.querySelector('#bandaTabs .nav-link.active');
+  if(first){ first.style.color='#2dd4bf'; first.style.borderBottomColor='#2dd4bf'; }
+</script>
+</body>
+</html>
